@@ -1,3 +1,5 @@
+import { approvalCasePath } from "@/data/projectCasePaths";
+
 export interface Project {
   id: string;
   name: string;
@@ -9,6 +11,13 @@ export interface Project {
   technologies: string[];
   metrics: string;
   featured: boolean;
+  casePath?: string;
+  showcase?: {
+    order: number;
+    contribution: string;
+    result: string;
+    technologies: string[];
+  };
   productionEnvironment?: string;
   demoEnvironment?: string;
   images?: ProjectImage[];
@@ -44,24 +53,34 @@ export const projects: Project[] = [
     technologies: ["Go", "Vue", "SQL Server", "MySQL", "JWT", "RESTful API"],
     metrics: "完成工程變更流程 Web 化，使工程資料流程可視化並提升維護效率。",
     featured: true,
+    showcase: {
+      order: 2,
+      contribution: "我負責前後端整合，設計角色權限、資料驗證與流程狀態控制。",
+      result: "將變更申請、預算調整與狀態追蹤整合到同一套 Web 系統。",
+      technologies: ["Go", "Vue", "SQL Server"],
+    },
     productionEnvironment: "Microsoft SQL Server",
     demoEnvironment: "MySQL",
     images: [
       {
         src: "/images/projects/erp-change-management/overview.png",
-        alt: "工程變更追加減管理系統 - 總覽畫面",
+        alt: "工程變更系統首頁的變更申請、預算編列與採購發包入口",
+        caption: "流程總覽依序呈現變更申請、預算編列與審核、採購發包。",
       },
       {
-        src: "/images/projects/erp-change-management/workflow1.png",
-        alt: "工程變更追加減管理系統 - 變更單查詢畫面",
+        src: "/images/projects/erp-change-management/workflow1.jpg",
+        alt: "變更申請查詢清單與右側的申請明細欄位",
+        caption: "查詢變更申請後，可在同頁查看該筆申請的欄位與相關操作。",
       },
       {
         src: "/images/projects/erp-change-management/workflow2.png",
-        alt: "工程變更追加減管理系統 - 變更單輸入畫面",
+        alt: "變更申請的追加減項目表格",
+        caption: "逐項編列追加減內容，並在表格上方送出或確認。",
       },
       {
         src: "/images/projects/erp-change-management/approval.png",
-        alt: "工程變更追加減管理系統 - 變更轉入採發畫面",
+        alt: "採購發包階段的拆工料採發畫面",
+        caption: "在採發畫面對照預算與採發的數量、單價及金額。",
       },
     ],
     details: {
@@ -158,31 +177,33 @@ export const projects: Project[] = [
     tier: "enterprise",
     tierLabel: "企業實戰專案",
     technologies: ["Go", "Vue", "SQL Server", "MySQL", "JWT", "RESTful API"],
-    metrics: "提升企業簽核流程透明度，使簽核進度與操作權限更容易控管。",
+    metrics:
+      "完成多關卡簽核、角色權限檢查與歷程查詢，讓使用者可追蹤目前關卡與處理結果。",
     featured: true,
+    casePath: approvalCasePath,
+    showcase: {
+      order: 1,
+      contribution: "我負責簽核狀態、角色權限、重複簽核防護與進度查詢。",
+      result: "完成可查看目前關卡與處理結果的多關卡簽核流程。",
+      technologies: ["Go", "Vue", "SQL Server"],
+    },
     productionEnvironment: "Microsoft SQL Server",
     demoEnvironment: "MySQL",
     images: [
       {
-        src: "/images/projects/erp-approval-system/overview.png",
-        alt: "企業簽核管理系統 - 總覽畫面",
-      },
-      {
         src: "/images/projects/erp-approval-system/flow.png",
-        alt: "企業簽核管理系統 - 簽核表單畫面",
+        alt: "去識別化的簽核作業清單，顯示待簽核篩選與各關進度",
+        caption: "簽核清單可依狀態篩選，並直接查看送簽單據走到哪一關。",
       },
       {
         src: "/images/projects/erp-approval-system/form.png",
-        alt: "企業簽核管理系統 - 簽核表單畫面",
-      },
-      {
-        src: "/images/projects/erp-approval-system/process.png",
-        alt: "企業簽核管理系統 - 設定流程畫面",
+        alt: "去識別化的簽核查詢明細，顯示已簽與待簽關卡，以及核准與退簽操作",
+        caption: "單筆明細列出已簽與待簽的關卡，並提供核准與退簽入口。",
       },
     ],
     details: {
       problem:
-        "企業簽核流程常見多層級與多角色參與，若無清晰的狀態流轉與歷程追蹤，容易發生重複簽核、越權操作或進度不透明。",
+        "同一張單據需由不同角色依序處理，送簽後要能查到目前關卡，也要避免越權或重複簽核。",
       solution:
         "建置多層簽核系統，透過角色權限、簽核狀態流轉與歷程追蹤，讓流程可視化並降低錯誤操作風險。",
       contribution:
@@ -194,7 +215,7 @@ export const projects: Project[] = [
         "防止重複簽核與錯誤流程操作",
         "提供流程查詢與歷程追蹤功能",
       ],
-      result: "提升企業簽核流程透明度，使簽核進度與操作權限更容易控管。",
+      result: "完成多關卡簽核與歷程查詢，讓使用者可追蹤目前關卡與處理結果。",
       challenges:
         "簽核流程需嚴格限制狀態轉移，並處理併發操作與例外狀況，避免流程卡死或資料不一致。",
       nextSteps:
@@ -465,13 +486,9 @@ export const projects: Project[] = [
         src: "/images/projects/personal-finance-dashboard/expenses.png",
         alt: "支出管理",
       },
-        {
+      {
         src: "/images/projects/personal-finance-dashboard/stocks.png",
         alt: "股票資料管理",
-      },
-      {
-        src: "/images/projects/personal-finance-dashboard/transaction-import.png",
-        alt: "交易資料匯入匯入",
       },
     ],
     details: {
@@ -515,7 +532,7 @@ export const projects: Project[] = [
     ],
     metrics: "建立從課程、作答、錯題、複習到學習分析的完整學習閉環",
     featured: false,
-     images: [
+    images: [
       {
         src: "/images/projects/learning_coach/materials-rag.png",
         alt: "個人學習資料管理",
@@ -528,11 +545,10 @@ export const projects: Project[] = [
         src: "/images/projects/learning_coach/writing-center.png",
         alt: "寫作練習區",
       },
-        {
+      {
         src: "/images/projects/learning_coach/wrong-answers.png",
         alt: "錯題本紀錄區",
       },
-    
     ],
     details: {
       problem:
@@ -579,26 +595,29 @@ export const projects: Project[] = [
     metrics:
       "建立從專案上傳、背景分析、結果保存、風險盤點到 CI 驗證的完整工程分析流程",
     featured: true,
+    showcase: {
+      order: 3,
+      contribution:
+        "我負責專案匯入、背景分析的狀態與錯誤處理，以及結果保存和呈現。",
+      result:
+        "完成可從程式碼匯入追蹤到分析結果的原型，可檢視模組相依與維護風險。",
+      technologies: ["TypeScript", "React", "Node.js"],
+    },
     images: [
       {
-        src: "/images/projects/legacy-lens/overview.png",
-        alt: "Legacy Lens 專案總覽畫面",
-      },
-      {
         src: "/images/projects/legacy-lens/upload.png",
-        alt: "Legacy Lens Delphi 專案上傳與建立流程",
+        alt: "Legacy Lens 專案匯入畫面，提供 ZIP 上傳與 Git URL 選項",
+        caption: "可從 ZIP 或 Git URL 匯入程式碼，建立專案並排入分析流程。",
       },
       {
-        src: "/images/projects/legacy-lens/analysis-result.png",
-        alt: "Legacy Lens 分析結果與專案摘要",
+        src: "/images/projects/legacy-lens/714791614_1014873814449410_2340688995506249652_n.png",
+        alt: "Legacy Lens 首頁，說明可分析的語言及匯入與檢視流程",
+        caption: "首頁說明從原始碼匯入到檢視分析結果的使用流程。",
       },
       {
         src: "/images/projects/legacy-lens/dependencies.png",
-        alt: "Legacy Lens 依賴關係與程式結構分析",
-      },
-      {
-        src: "/images/projects/legacy-lens/job-logs.png",
-        alt: "Legacy Lens 背景分析任務追蹤",
+        alt: "Legacy Lens 去識別化的分析結果總覽與警告訊息",
+        caption: "分析總覽顯示完成狀態、警告與可深入檢視的分析分類。",
       },
     ],
     details: {

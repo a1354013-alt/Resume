@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import App from "@/App";
+import { approvalCasePath } from "@/data/projectCasePaths";
 
 afterEach(() => cleanup());
 
@@ -74,6 +75,26 @@ describe("App routing", () => {
       await screen.findByRole("heading", { name: "工程作品與實作專案" })
     ).toBeVisible();
     expect(screen.getByRole("heading", { name: "全部作品" })).toBeVisible();
+    expectNoCorruptionInDocument();
+  });
+
+  test("opens the approval case directly with case metadata and a return link", async () => {
+    window.history.pushState({}, "", approvalCasePath);
+    render(<App />);
+
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "企業簽核管理系統" })
+    ).toBeVisible();
+    expect(screen.getByRole("link", { name: "返回作品列表" })).toHaveAttribute(
+      "href",
+      "/projects"
+    );
+    expect(screen.getAllByRole("img")).toHaveLength(2);
+    expect(document.title).toContain("企業簽核管理系統");
+    expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      `${window.location.origin}${approvalCasePath}`
+    );
     expectNoCorruptionInDocument();
   });
 

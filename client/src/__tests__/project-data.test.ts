@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, test } from "vitest";
 import { projects, type Project } from "@/data/projects";
 
@@ -96,6 +98,11 @@ describe("project data integrity", () => {
         expectNonEmpty(image.src, `${project.id}.image.src`);
         expectNonEmpty(image.alt, `${project.id}.image.alt`);
         expect(image.src.startsWith("/images/projects/")).toBe(true);
+        const imagePath = resolve("client/public", image.src.slice(1));
+        expect(
+          existsSync(imagePath),
+          `Missing image for ${project.id}: ${image.src}`
+        ).toBe(true);
 
         const key = `${image.src}::${image.alt}`;
         expect(

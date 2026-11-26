@@ -14,7 +14,14 @@ interface ProjectImageGalleryProps {
   tier?: Project["tier"];
   className?: string;
   heightClassName?: string;
+  fit?: "cover" | "contain" | "cover-top";
 }
+
+const imageFit = {
+  cover: "object-cover",
+  contain: "object-contain",
+  "cover-top": "object-cover object-top",
+};
 
 export default function ProjectImageGallery({
   images,
@@ -22,6 +29,7 @@ export default function ProjectImageGallery({
   tier,
   className,
   heightClassName = "h-[140px]",
+  fit = "cover",
 }: ProjectImageGalleryProps) {
   const safeImages = useMemo(() => {
     const list = (images ?? []).filter(image => image?.src && image?.alt);
@@ -110,7 +118,7 @@ export default function ProjectImageGallery({
                 <img
                   src={resolveAssetUrl(image.src)}
                   alt={image.alt}
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] group-hover:brightness-110"
+                  className={`absolute inset-0 h-full w-full transition-transform duration-300 group-hover:scale-[1.02] group-hover:brightness-110 ${imageFit[fit]}`}
                   loading="lazy"
                   draggable={false}
                   onError={event => {

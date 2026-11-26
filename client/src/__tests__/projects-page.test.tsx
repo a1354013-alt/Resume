@@ -8,6 +8,8 @@ import {
   within,
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import ProjectCard from "@/components/ProjectCard";
+import { approvalCasePath } from "@/data/projectCasePaths";
 import { projects } from "@/data/projects";
 import ProjectsPage from "@/pages/ProjectsPage";
 
@@ -18,6 +20,56 @@ function getAllProjectsSection() {
 }
 
 describe("ProjectsPage filtering", () => {
+  test("keeps the three featured cases in order when the list is filtered", async () => {
+    const user = userEvent.setup();
+    render(<ProjectsPage />);
+
+    const featured = within(screen.getByRole("region", { name: "代表案例" }));
+    const all = within(getAllProjectsSection());
+    const caseName = "查看案例：企業簽核管理系統";
+
+    expect(featured.getByRole("link", { name: caseName })).toHaveAttribute(
+      "href",
+      approvalCasePath
+    );
+    expect(all.getByRole("link", { name: caseName })).toHaveAttribute(
+      "href",
+      approvalCasePath
+    );
+
+    await user.type(all.getByLabelText("Search projects"), "no-matching-case");
+    expect(all.queryByRole("link", { name: caseName })).toBeNull();
+    expect(
+      featured
+        .getAllByRole("heading", { level: 3 })
+        .map(item => item.textContent)
+    ).toEqual([
+      "企業簽核管理系統",
+      "工程變更追加減管理系統",
+      "Legacy Lens — 遺留系統理解與重構輔助平台",
+    ]);
+  });
+
+  test("opens the two secondary case dialogs", async () => {
+    const user = userEvent.setup();
+    render(<ProjectsPage />);
+
+    const featured = within(screen.getByRole("region", { name: "代表案例" }));
+    for (const name of [
+      "工程變更追加減管理系統",
+      "Legacy Lens — 遺留系統理解與重構輔助平台",
+    ]) {
+      const button = featured.getByRole("button", {
+        name: `查看案例：${name}`,
+      });
+      await user.click(button);
+      expect(screen.getByRole("dialog", { name })).toBeVisible();
+      await user.keyboard("{Escape}");
+      expect(screen.queryByRole("dialog")).toBeNull();
+      expect(button).toHaveFocus();
+    }
+  });
+
   test("shows the updated project category labels", async () => {
     render(<ProjectsPage />);
 
@@ -123,14 +175,14 @@ describe("ProjectsPage image gallery", () => {
   });
 
   test("renders fallback placeholder when project has no images", async () => {
-    render(<ProjectsPage />);
-
-    const projectWithoutImages = projects.find(
-      project => !project.images || project.images.length === 0
+    const projectWithoutImages = { ...projects[0], images: undefined };
+    render(
+      <ProjectCard
+        project={projectWithoutImages}
+        getTierColor={() => ""}
+        onProjectClick={() => undefined}
+      />
     );
-    if (!projectWithoutImages) {
-      throw new Error("Expected at least one seed project without images");
-    }
 
     const openButton = await screen.findByRole("button", {
       name: `Open project: ${projectWithoutImages.name}`,
