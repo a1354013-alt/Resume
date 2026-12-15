@@ -7,7 +7,6 @@ import ProjectDialog from "@/components/ProjectDialog";
 import ProjectCard from "@/components/ProjectCard";
 import SEOHead from "@/components/SEOHead";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
-import PageAnchorNav, { type PageAnchor } from "@/components/PageAnchorNav";
 import { profile } from "@/data/profile";
 import { useEscapeKey } from "@/hooks/useEscapeKey";
 
@@ -19,11 +18,6 @@ const tierOrder: Record<Project["tier"], number> = {
   flagship: 1,
   selected: 2,
 };
-
-const projectAnchors: PageAnchor[] = [
-  { id: "projects-overview", label: "代表案例" },
-  { id: "projects-list", label: "全部作品" },
-];
 
 const featuredProjects = projects
   .flatMap(project =>
@@ -86,10 +80,18 @@ export default function ProjectsPage() {
     return Array.from(techs).sort((a, b) => a.localeCompare(b));
   }, []);
 
+  const query = searchQuery.trim().toLowerCase();
+  const hasFilters =
+    query !== "" || selectedTier !== "all" || selectedTechs.size > 0;
   const filteredProjects = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
-
     const filtered = projects.filter(project => {
+      if (!hasFilters) return !project.showcase;
+      if (selectedTier !== "all" && project.tier !== selectedTier) return false;
+      for (const tech of selectedTechs) {
+        if (!project.technologies.includes(tech)) return false;
+      }
+      if (!query) return true;
+
       const searchable = [
         project.name,
         project.tagline,
@@ -104,40 +106,18 @@ export default function ProjectsPage() {
         .join(" ")
         .toLowerCase();
 
-      const matchesSearch = query.length === 0 || searchable.includes(query);
-      const matchesTier =
-        selectedTier === "all" || project.tier === selectedTier;
-      const matchesTechs =
-        selectedTechs.size === 0 ||
-        Array.from(selectedTechs).every(tech =>
-          project.technologies.includes(tech)
-        );
-
-      return matchesSearch && matchesTier && matchesTechs;
+      return searchable.includes(query);
     });
 
     if (sortBy === "name") {
-      return [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+      return filtered.sort((a, b) => a.name.localeCompare(b.name));
     }
 
-    return [...filtered].sort(
+    return filtered.sort(
       (a, b) =>
         tierOrder[a.tier] - tierOrder[b.tier] || a.name.localeCompare(b.name)
     );
-  }, [searchQuery, selectedTier, sortBy, selectedTechs]);
-
-  const getTierColor = (tier: Project["tier"]) => {
-    switch (tier) {
-      case "enterprise":
-        return "from-emerald-500/18 via-cyan-500/10 to-slate-900/60 border-emerald-400/45 shadow-emerald-500/10";
-      case "flagship":
-        return "from-yellow-500/18 via-amber-500/10 to-slate-900/60 border-yellow-400/40";
-      case "selected":
-        return "from-slate-400/16 via-slate-500/10 to-slate-900/60 border-slate-400/30";
-      default:
-        return "from-slate-400/16 via-slate-500/10 to-slate-900/60 border-slate-400/30";
-    }
-  };
+  }, [hasFilters, query, selectedTier, sortBy, selectedTechs]);
 
   const handleProjectClick = (project: Project) => {
     if (closeTimerRef.current != null) {
@@ -224,88 +204,82 @@ export default function ProjectsPage() {
             </div>
           </nav>
 
-          <main className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-5 px-4 py-6 sm:gap-8 sm:py-12 xl:grid-cols-[180px_minmax(0,1fr)]">
-            <PageAnchorNav anchors={projectAnchors} />
+          <main className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
+            <section
+              id="projects-overview"
+              aria-label="代表案例"
+              className="mb-14 scroll-mt-32"
+            >
+              <h2 className="mb-5 text-3xl font-bold md:text-4xl">
+                工程作品與實作專案
+              </h2>
 
-            <div className="min-w-0">
-              <section
-                id="projects-overview"
-                aria-label="代表案例"
-                className="mb-14 scroll-mt-32"
-              >
-                <h2 className="mb-5 text-3xl font-bold md:text-4xl">
-                  工程作品與實作專案
-                </h2>
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                {featuredProjects.map(({ project, showcase }) => (
+                  <FeaturedProjectCard
+                    key={project.id}
+                    project={project}
+                    showcase={showcase}
+                    onOpen={handleProjectClick}
+                  />
+                ))}
+              </div>
+            </section>
 
-                <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                  {featuredProjects.map(({ project, showcase }) => (
-                    <FeaturedProjectCard
-                      key={project.id}
-                      project={project}
-                      showcase={showcase}
-                      onOpen={handleProjectClick}
+            <section
+              id="projects-list"
+              aria-label="All projects"
+              className="scroll-mt-32 border-t border-slate-700/50 pt-8"
+            >
+              <h2 className="mb-5 text-2xl font-semibold">全部作品</h2>
+              <div id="projects-filter" className="mb-6 scroll-mt-32">
+                <div className="grid grid-cols-2 gap-2 text-sm lg:grid-cols-[1fr_auto_auto_auto]">
+                  <div className="relative col-span-2 lg:col-span-1">
+                    <Search className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
+                    <input
+                      value={searchQuery}
+                      onChange={event => setSearchQuery(event.target.value)}
+                      aria-label="Search projects"
+                      placeholder="搜尋專案名稱、技術或描述..."
+                      className="w-full rounded-lg border border-slate-700 bg-slate-950/60 h-10 pl-10 pr-3 text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
                     />
-                  ))}
-                </div>
-              </section>
-
-              <section
-                id="projects-list"
-                aria-label="All projects"
-                className="scroll-mt-32 border-t border-slate-700/50 pt-8"
-              >
-                <h2 className="mb-5 text-2xl font-semibold">全部作品</h2>
-                <div id="projects-filter" className="mb-6 scroll-mt-32">
-                  <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                    <div className="relative">
-                      <Search className="absolute left-3 top-3.5 h-4 w-4 text-slate-400" />
-                      <input
-                        value={searchQuery}
-                        onChange={event => setSearchQuery(event.target.value)}
-                        aria-label="Search projects"
-                        placeholder="搜尋專案名稱、技術或描述..."
-                        className="w-full rounded-lg border border-slate-700/40 bg-slate-950/40 py-3 pl-10 pr-3 text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
-                      />
-                    </div>
-
-                    <select
-                      value={selectedTier}
-                      onChange={event =>
-                        setSelectedTier(event.target.value as TierFilter)
-                      }
-                      aria-label="Tier"
-                      className="w-full rounded-lg border border-slate-700/40 bg-slate-950/40 px-3 py-3 text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
-                    >
-                      {tierOptions.map(option => (
-                        <option key={option.value} value={option.value}>
-                          {option.label}
-                        </option>
-                      ))}
-                    </select>
-
-                    <select
-                      value={sortBy}
-                      onChange={event =>
-                        setSortBy(event.target.value as SortBy)
-                      }
-                      aria-label="Sort"
-                      className="w-full rounded-lg border border-slate-700/40 bg-slate-950/40 px-3 py-3 text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
-                    >
-                      <option value="tier">排序：作品分類</option>
-                      <option value="name">排序：名稱</option>
-                    </select>
                   </div>
 
-                  <div className="mt-4" ref={techFilterRef}>
+                  <select
+                    value={selectedTier}
+                    onChange={event =>
+                      setSelectedTier(event.target.value as TierFilter)
+                    }
+                    aria-label="Tier"
+                    className="w-full rounded-lg border border-slate-700 bg-slate-950/60 px-3 h-10 text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
+                  >
+                    {tierOptions.map(option => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+
+                  <select
+                    value={sortBy}
+                    onChange={event => setSortBy(event.target.value as SortBy)}
+                    aria-label="Sort"
+                    className="w-full rounded-lg border border-slate-700 bg-slate-950/60 px-3 h-10 text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
+                  >
+                    <option value="tier">排序：作品分類</option>
+                    <option value="name">排序：名稱</option>
+                  </select>
+                  <div className="contents" ref={techFilterRef}>
                     <button
                       type="button"
                       onClick={() => setShowTechFilter(value => !value)}
                       aria-expanded={showTechFilter}
                       aria-controls={techFilterPanelId}
                       aria-label="Technologies filter"
-                      className="inline-flex items-center gap-2 text-sm text-cyan-300 transition-colors hover:text-cyan-200"
+                      className="col-span-full inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-3 text-cyan-300 lg:col-span-1 transition-colors hover:text-cyan-200"
                     >
-                      技術篩選
+                      技術篩選{" "}
+                      {selectedTechs.size > 0 && `(${selectedTechs.size})`}
                       <ChevronDown
                         className={`h-4 w-4 transition-transform ${
                           showTechFilter ? "rotate-180" : ""
@@ -316,7 +290,7 @@ export default function ProjectsPage() {
                     {showTechFilter && (
                       <div
                         id={techFilterPanelId}
-                        className="mt-3 rounded-lg border border-slate-700/40 bg-slate-950/30 p-4"
+                        className="col-span-full rounded-lg border border-slate-700/40 bg-slate-950/30 p-4"
                       >
                         <div className="flex flex-wrap gap-2">
                           {allTechnologies.map(tech => {
@@ -352,31 +326,30 @@ export default function ProjectsPage() {
                       </div>
                     )}
                   </div>
-
-                  <div className="mt-4 text-sm text-slate-400" role="status">
-                    目前顯示 {filteredProjects.length} / {projects.length}{" "}
-                    個專案
-                  </div>
                 </div>
+                <div className="mt-3 text-sm text-slate-400" role="status">
+                  {hasFilters
+                    ? `符合條件 ${filteredProjects.length} / ${projects.length} 件`
+                    : `下方列出其餘 ${filteredProjects.length} 件作品，搜尋與篩選涵蓋全部 ${projects.length} 件。`}
+                </div>
+              </div>
 
-                {filteredProjects.length === 0 ? (
-                  <div className="rounded-lg border border-slate-700/40 bg-slate-900/20 p-8 text-center text-slate-300">
-                    找不到符合條件的專案，請調整搜尋或篩選條件。
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                    {filteredProjects.map(project => (
-                      <ProjectCard
-                        key={project.id}
-                        project={project}
-                        getTierColor={getTierColor}
-                        onProjectClick={handleProjectClick}
-                      />
-                    ))}
-                  </div>
-                )}
-              </section>
-            </div>
+              {filteredProjects.length === 0 ? (
+                <div className="rounded-lg border border-slate-700/40 bg-slate-900/20 p-8 text-center text-slate-300">
+                  找不到符合條件的專案，請調整搜尋或篩選條件。
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                  {filteredProjects.map(project => (
+                    <ProjectCard
+                      key={project.id}
+                      project={project}
+                      onProjectClick={handleProjectClick}
+                    />
+                  ))}
+                </div>
+              )}
+            </section>
           </main>
 
           <ProjectDialog

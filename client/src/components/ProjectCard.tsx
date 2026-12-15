@@ -5,128 +5,92 @@ import type { Project } from "@/data/projects";
 
 interface ProjectCardProps {
   project: Project;
-  getTierColor: (tier: Project["tier"]) => string;
+
   onProjectClick: (project: Project) => void;
 }
 
 export default function ProjectCard({
   project,
-  getTierColor,
   onProjectClick,
 }: ProjectCardProps) {
-  const highlights = project.details.highlights.slice(0, 4);
-  const summaryClass =
-    "flex min-h-0 flex-1 flex-col overflow-hidden p-6 text-left";
-
-  const summary = (
-    <>
-      <div className="flex items-start justify-between gap-4">
-        <div className="min-w-0 flex-1">
-          <div className="mb-2 flex items-center gap-3">
-            <span className="rounded bg-slate-800/50 px-2 py-1 text-sm font-semibold text-slate-300">
-              {project.tierLabel}
-            </span>
-            <span className="text-xs text-slate-500">
-              {getCategoryLabel(project.category)}
-            </span>
-          </div>
-
-          <h3 className="text-lg font-bold text-slate-100 transition-colors group-hover:text-cyan-300">
-            {project.name}
-          </h3>
-
-          <p className="mt-2 line-clamp-2 text-sm text-slate-300/80">
-            {project.tagline}
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-4 flex max-h-[3.25rem] flex-wrap gap-2 overflow-hidden">
-        {project.technologies.map(tech => (
-          <span
-            key={tech}
-            className="rounded border border-slate-700/30 bg-slate-800/50 px-2 py-1 text-xs text-slate-300"
-          >
-            {tech}
-          </span>
-        ))}
-      </div>
-
-      <div className="mt-4 flex min-h-0 flex-1 flex-col space-y-4 overflow-hidden border-t border-slate-700/30 pt-4">
-        <div>
-          <p className="text-xs text-slate-500">角色</p>
-          <p className="text-sm font-semibold text-cyan-300">{project.role}</p>
-        </div>
-
-        <div>
-          <p className="text-xs text-slate-500">成果摘要</p>
-          <p className="line-clamp-2 text-sm font-medium text-slate-200">
-            {project.metrics}
-          </p>
-        </div>
-
-        <div>
-          <p className="text-xs text-slate-500">Highlights</p>
-          <ul className="mt-2 max-h-[5.5rem] space-y-1 overflow-hidden">
-            {highlights.map(highlight => (
-              <li
-                key={highlight}
-                className="line-clamp-1 text-sm text-slate-200"
-              >
-                - {highlight}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <p className="text-xs text-slate-500">Result</p>
-          <p className="line-clamp-2 text-sm font-medium text-slate-200">
-            {project.details.result}
-          </p>
-        </div>
-      </div>
-    </>
-  );
+  const imageCount = project.images?.length ?? 0;
+  const actionClass =
+    "text-left transition-colors after:absolute after:inset-0 after:z-20 after:rounded-2xl hover:text-cyan-300 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-cyan-300";
 
   return (
-    <div
-      className={`group flex w-full flex-col overflow-hidden rounded-lg border bg-gradient-to-br text-left transition-all duration-300 hover:border-cyan-500/50 hover:shadow-lg hover:shadow-cyan-500/10 md:min-h-[520px] md:max-h-[520px] ${getTierColor(
-        project.tier
-      )}`}
-    >
-      <div className="p-4 pb-0">
-        <div className="relative h-[120px] sm:h-[140px]">
-          <ProjectImageGallery
-            images={project.images}
-            projectName={project.name}
-            tier={project.tier}
-          />
-        </div>
-      </div>
-
-      {project.casePath ? (
-        <Link
-          href={project.casePath}
-          aria-label={`查看案例：${project.name}`}
-          className={`${summaryClass} focus-visible:-outline-offset-2 focus-visible:outline-cyan-300`}
-        >
-          {summary}
-          <span className="mt-3 inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-cyan-200">
-            查看案例 <ArrowUpRight className="size-4" aria-hidden="true" />
+    <article className="relative flex min-w-0 flex-col rounded-2xl border border-slate-700/70 bg-slate-900/75 p-4 transition hover:border-cyan-400/50 hover:shadow-lg hover:shadow-cyan-950/30 sm:p-5">
+      {/* The heading action covers the card. The full gallery is available in the detail view. */}
+      <div className="relative" inert>
+        <ProjectImageGallery
+          images={project.images?.slice(0, 1)}
+          projectName={project.name}
+          heightClassName="aspect-video"
+          fit="contain"
+          className="rounded-lg bg-slate-950/70"
+        />
+        {imageCount > 1 && (
+          <span className="absolute bottom-2 right-2 rounded-full border border-white/15 bg-slate-950/85 px-2.5 py-1 text-xs tabular-nums text-slate-100 backdrop-blur-sm">
+            1 / {imageCount} 張畫面
           </span>
-        </Link>
-      ) : (
-        <button
-          type="button"
-          onClick={() => onProjectClick(project)}
-          aria-label={`Open project: ${project.name}`}
-          className={summaryClass}
-        >
-          {summary}
-        </button>
-      )}
-    </div>
+        )}
+      </div>
+      <div className="mb-2 mt-4 flex items-center gap-3 text-xs">
+        <span className="rounded bg-slate-800 px-2 py-1 font-semibold text-slate-200">
+          {project.tierLabel}
+        </span>
+        <span className="text-slate-400">
+          {getCategoryLabel(project.category)}
+        </span>
+        <ArrowUpRight
+          className="ml-auto size-4 text-cyan-300"
+          aria-hidden="true"
+        />
+      </div>
+      <h3 className="text-xl font-bold text-white">
+        {project.casePath ? (
+          <Link
+            href={project.casePath}
+            aria-label={`查看案例：${project.name}`}
+            className={actionClass}
+          >
+            {project.name}
+          </Link>
+        ) : (
+          <button
+            type="button"
+            onClick={() => onProjectClick(project)}
+            aria-label={`Open project: ${project.name}`}
+            className={actionClass}
+          >
+            {project.name}
+          </button>
+        )}
+      </h3>
+      <p className="mt-1 text-sm leading-relaxed text-slate-300">
+        {project.tagline}
+      </p>
+      <p className="mt-4 border-l-2 border-cyan-400/60 pl-3 text-sm font-medium leading-relaxed text-cyan-200">
+        {project.metrics}
+      </p>
+      <ul className="my-4 list-disc space-y-1 pl-5 text-sm leading-relaxed text-slate-300 marker:text-slate-500">
+        {project.details.highlights.slice(0, 3).map(highlight => (
+          <li key={highlight}>{highlight}</li>
+        ))}
+      </ul>
+      <ul
+        aria-label="使用技術"
+        className="mt-auto flex flex-wrap gap-2 border-t border-slate-700/60 pt-4"
+      >
+        {project.technologies.map(tech => (
+          <li
+            key={tech}
+            className="rounded-md border border-slate-600/60 bg-slate-950/40 px-2 py-1 text-xs text-slate-300"
+          >
+            {tech}
+          </li>
+        ))}
+      </ul>
+    </article>
   );
 }
 

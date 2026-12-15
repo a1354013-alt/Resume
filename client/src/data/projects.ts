@@ -44,14 +44,13 @@ export const projects: Project[] = [
   {
     id: "erp-change-management",
     name: "工程變更追加減管理系統",
-    tagline:
-      "工程變更與預算追加減管理系統，支援變更資料管理、預算調整、流程控管與狀態追蹤。",
+    tagline: "從工程變更申請到採購發包，分階段管理預算追加減。",
     role: "全端工程師",
     category: "enterprise",
     tier: "enterprise",
     tierLabel: "企業實戰專案",
     technologies: ["Go", "Vue", "SQL Server", "MySQL", "JWT", "RESTful API"],
-    metrics: "完成工程變更流程 Web 化，使工程資料流程可視化並提升維護效率。",
+    metrics: "拆分工料後，可逐項核對預算與採發的數量、單價及金額。",
     featured: true,
     showcase: {
       order: 2,
@@ -91,12 +90,9 @@ export const projects: Project[] = [
       contribution:
         "負責前後端整合與核心流程設計，包含 RESTful API、JWT 驗證、角色權限、資料驗證與流程狀態控制。",
       highlights: [
-        "建立工程變更與追加減流程管理",
-        "實作多階段流程狀態控制",
-        "支援角色權限管理",
-        "建立預算資料調整與資料驗證機制",
-        "支援大量工程資料操作與流程控管",
-        "強化資料一致性與版本控制",
+        "依申請、預算審核與發包階段控制流程狀態",
+        "依工料數量與單價核對追加減金額",
+        "以版本控管降低併發更新時的資料衝突風險",
       ],
       result:
         "完成工程變更流程 Web 化，使複雜工程資料流程可視化並提升維護效率。",
@@ -109,8 +105,7 @@ export const projects: Project[] = [
   {
     id: "erp-procurement-system",
     name: "預算採購請款系統",
-    tagline:
-      "企業採購流程管理系統，預算管理、採購申請、請款作業、權限角色與狀態管理。",
+    tagline: "串接預算、合約、採購申請與請款作業。",
     role: "前端工程師",
     category: "enterprise",
     tier: "enterprise",
@@ -124,7 +119,7 @@ export const projects: Project[] = [
       "Swagger",
       "RESTful API",
     ],
-    metrics: "提升採購流程透明度與系統維護效率，使資料與流程更容易追蹤。",
+    metrics: "可在 Web 介面追蹤採購進度，依角色限制各階段操作。",
     featured: true,
     productionEnvironment: "Microsoft SQL Server",
     demoEnvironment: "MySQL",
@@ -154,12 +149,9 @@ export const projects: Project[] = [
       contribution:
         "負責前後端功能開發與 API 設計，整合 Swagger 文件，強化表單驗證與錯誤處理，提升可維護性與交付品質。",
       highlights: [
-        "建立採購流程 Web 化操作介面",
-        "設計 RESTful API 與模組化資料模型",
-        "實作 JWT 登入驗證與角色權限控管",
-        "建立流程狀態控制機制",
-        "整合 Swagger API 文件",
-        "強化表單驗證與錯誤處理",
+        "以 Swagger 文件定義 RESTful API 契約",
+        "將採購資料模型模組化，整合表單驗證與錯誤處理",
+        "以 JWT 驗證登入身分",
       ],
       result: "提升採購流程透明度與系統維護效率，使資料與流程更容易追蹤。",
       challenges:
@@ -171,14 +163,13 @@ export const projects: Project[] = [
   {
     id: "erp-approval-system",
     name: "企業簽核管理系統",
-    tagline: "多層簽核流程系統，支援角色權限、流程狀態與簽核追蹤管理。",
+    tagline: "依關卡與角色權限控制單據送簽、核准與退簽。",
     role: "全端工程師",
     category: "enterprise",
     tier: "enterprise",
     tierLabel: "企業實戰專案",
     technologies: ["Go", "Vue", "SQL Server", "MySQL", "JWT", "RESTful API"],
-    metrics:
-      "完成多關卡簽核、角色權限檢查與歷程查詢，讓使用者可追蹤目前關卡與處理結果。",
+    metrics: "可查詢單據目前關卡、各關簽核歷程與處理結果。",
     featured: true,
     casePath: approvalCasePath,
     showcase: {
@@ -209,11 +200,9 @@ export const projects: Project[] = [
       contribution:
         "設計簽核狀態機制與權限控管（admin/manager/user），並落實重複簽核防護與流程查詢/追蹤功能。",
       highlights: [
-        "實作多層簽核流程",
-        "支援 admin / manager / user 權限控管",
-        "建立簽核狀態流轉機制",
-        "防止重複簽核與錯誤流程操作",
-        "提供流程查詢與歷程追蹤功能",
+        "依簽核狀態限制下一步操作",
+        "檢查 admin、manager、user 的操作權限",
+        "防止同一關卡重複簽核",
       ],
       result: "完成多關卡簽核與歷程查詢，讓使用者可追蹤目前關卡與處理結果。",
       challenges:
@@ -225,13 +214,13 @@ export const projects: Project[] = [
   {
     id: "erp-leave-system",
     name: "企業請假管理系統",
-    tagline: "企業請假管理系統，支援請假申請、簽核流程與假別管理。",
+    tagline: "依假別規則處理請假申請，串接多層簽核。",
     role: "全端工程師",
     category: "enterprise",
     tier: "enterprise",
     tierLabel: "企業實戰專案",
     technologies: ["Go", "Vue", "SQL Server", "MySQL", "JWT", "RESTful API"],
-    metrics: "成功建立完整請假流程管理系統，使請假流程透明化並提升管理效率。",
+    metrics: "支援員工整月輪休建檔，可在行事曆查看假單。",
     featured: true,
     productionEnvironment: "Microsoft SQL Server",
     demoEnvironment: "MySQL",
@@ -260,13 +249,7 @@ export const projects: Project[] = [
         "建置請假管理系統，整合請假申請、假別管理與多層簽核流程，並以角色權限與狀態機制確保流程一致與可追蹤。",
       contribution:
         "負責前後端功能開發、流程狀態設計與權限控管，並建立假別管理與歷程查詢機制。",
-      highlights: [
-        "建立請假申請與簽核流程",
-        "支援多層簽核流程",
-        "實作角色權限管理",
-        "建立請假狀態流轉機制",
-        "支援假別管理與歷程查詢",
-      ],
+      highlights: ["依角色控管各層簽核操作", "記錄假單狀態變化，提供歷程查詢"],
       result: "成功建立完整請假流程管理系統，使請假流程透明化並提升管理效率。",
       challenges:
         "需兼顧不同角色的操作權限、簽核路徑與假別規則，並避免狀態錯誤導致流程無法完成。",
@@ -277,8 +260,7 @@ export const projects: Project[] = [
   {
     id: "pdf-annotation-engine",
     name: "PDF 註記與渲染引擎",
-    tagline:
-      "可重用的高解析 PDF 渲染與註記系統，支援多工具標註並封裝為 npm 套件。",
+    tagline: "以 PDF.js、Web Worker 與 Canvas 渲染高解析 PDF 並加上註記。",
     role: "全端工程師",
     category: "enterprise",
     tier: "flagship",
@@ -291,8 +273,7 @@ export const projects: Project[] = [
       "Vitest",
       "GitHub Actions",
     ],
-    metrics:
-      "完成可重用 npm library，支援 ESM/CJS，並建立 CI Smoke Test 驗證交付品質",
+    metrics: "封裝為支援 ESM / CJS 的 npm 套件，透過 CI 執行煙霧測試。",
     featured: true,
     images: [
       {
@@ -312,11 +293,9 @@ export const projects: Project[] = [
       contribution:
         "負責 PDF 載入、頁面渲染、註記工具、套件封裝與 CI 驗證流程設計。",
       highlights: [
-        "高解析 PDF 渲染（pdf.js + Web Worker）",
-        "實作 Draw / Text / Eraser 註記工具",
-        "採用 Loader / Renderer / Tools 模組化架構",
-        "支援 npm 套件封裝（ESM / CJS）",
-        "建立 npm pack dry-run、verify-delivery 與 smoke test 流程",
+        "以 Loader、Renderer、Tools 分離載入、渲染與工具邏輯",
+        "支援手繪、文字與橡皮擦工具",
+        "以 npm pack dry-run 和 verify-delivery 驗證交付內容",
       ],
       result: "成功建立具備商業級整合潛力的 PDF 引擎，可應用於企業文件系統。",
       challenges: "需處理高解析 Canvas 效能、PDF 頁面縮放與工具座標同步問題。",
@@ -327,8 +306,7 @@ export const projects: Project[] = [
   {
     id: "smart-organizer",
     name: "智慧檔案整理系統",
-    tagline:
-      "以 Python 與 Streamlit 建立的本機智慧檔案整理工具，支援檔案分類、重複偵測、閒置分析、ClamAV 木馬掃描與隔離還原流程。",
+    tagline: "在本機分類檔案、找出重複與閒置項目，移動前可預覽。",
     role: "Python 應用工程師",
     category: "enterprise",
     tier: "flagship",
@@ -344,7 +322,7 @@ export const projects: Project[] = [
       "GitHub Actions",
     ],
     metrics:
-      "支援安全預覽、檔案分類、重複檔案偵測、閒置檔案分析、ClamAV 掃描、隔離還原與 Release 驗證流程，並具備 300+ 自動化測試與 CI 檢查",
+      "建置 300+ 自動化測試、GitHub Actions CI 與 Release 允許清單驗證。",
     featured: true,
     images: [
       {
@@ -364,14 +342,10 @@ export const projects: Project[] = [
       contribution:
         "負責核心掃描流程、分類規則、重複偵測、閒置分析、SQLite 儲存層、ClamAV 掃描整合、Streamlit 操作介面、測試流程、Release 打包驗證與 GitHub Actions CI 設定。",
       highlights: [
-        "以 Hash 偵測重複檔案，並提供重複原因與候選檔案判斷",
-        "支援依副檔名、檔案大小、修改時間與規則進行分類與整理建議",
-        "整合 ClamAV 進行本機木馬掃描，並針對掃描器不可用、資料庫缺失或逾時狀態採取保守風險標記",
-        "採用安全預覽與確認流程，避免直接刪除或移動重要檔案",
-        "提供隔離區與還原機制，降低整理過程中的不可逆風險",
-        "使用 SQLite 保存檔案紀錄、操作結果與搜尋資料",
-        "採用 core / processor / storage / services / UI 分層架構，提升可維護性",
-        "導入 Pytest、MyPy、Ruff、GitHub Actions 與 Release allowlist 驗證流程",
+        "以雜湊值比對重複檔案，列出判斷依據",
+        "整合 ClamAV 掃描，逾時或無法掃描時標記風險",
+        "支援隔離與還原，以 SQLite 保存操作紀錄",
+        "分離核心、處理器、儲存、服務與介面層",
       ],
       result:
         "讓使用者能以更安全、可追蹤的方式整理大量本機檔案，降低手動分類成本、重複檔案堆積與誤刪風險。",
@@ -385,8 +359,7 @@ export const projects: Project[] = [
   {
     id: "knowledge-workspace",
     name: "Knowledge Workspace — 智慧文件與知識整理平台",
-    tagline:
-      "整合文件管理、知識庫、操作紀錄與 AI 協助功能的全端 Workspace 系統。",
+    tagline: "在同一工作區管理文件、知識庫、操作紀錄與 AI 提示詞。",
     role: "全端工程師",
     category: "enterprise",
     tier: "selected",
@@ -404,8 +377,7 @@ export const projects: Project[] = [
       "Playwright",
       "GitHub Actions",
     ],
-    metrics:
-      "建立完整文件與知識管理流程，整合 AI Prompt、Vector Database、CI 與發佈驗證",
+    metrics: "以資料庫交易避免批次匯入只寫入部分資料，Excel 匯出涵蓋所有分頁。",
     featured: false,
     images: [
       {
@@ -433,16 +405,10 @@ export const projects: Project[] = [
       contribution:
         "負責系統架構設計、API 資料模型、文件與圖片管理、AI Prompt 流程、前後端整合與 CI 建置流程。",
       highlights: [
-        "建立 Knowledge / Logbook / Prompt 多模組 Workspace 架構",
-        "整合文件與圖片上傳管理流程",
-        "導入 JWT Authentication 與角色存取控制",
-        "整合 ChromaDB Vector Database 與 LLM Prompt 流程",
-        "設計分頁列表 API，支援 total / limit / offset / has_more 資料回傳",
-        "強化 Excel 匯出流程，避免只匯出第一頁資料",
-        "建立後端 bulk import 與 transaction 機制，避免匯入半成功狀態",
-        "維護 OpenAPI 與前端 generated types 同步",
-        "建立 lint / typecheck / test / smoke test / release packaging 驗證流程",
-        "修正 repo hygiene、encoding 與 i18n 細節，提升作品集交付品質",
+        "串接 ChromaDB 向量資料庫與 LLM Prompt 流程",
+        "同步 OpenAPI 契約與前端生成型別",
+        "以 JWT 和角色權限控管文件存取",
+        "整合煙霧測試與發佈打包驗證",
       ],
       result:
         "完成接近實務系統的智慧文件與知識整理平台，可作為團隊知識管理工具原型。",
@@ -456,7 +422,7 @@ export const projects: Project[] = [
   {
     id: "finance-dashboard",
     name: "AI 財務分析儀表板",
-    tagline: "整合 AI 分析與股票資料的全端財務管理平台。",
+    tagline: "整合收支、預算與股票觀察清單，提供 AI 財務分析。",
     role: "全端工程師",
     category: "enterprise",
     tier: "selected",
@@ -470,8 +436,7 @@ export const projects: Project[] = [
       "Vitest",
       "GitHub Actions",
     ],
-    metrics:
-      "建立完整財務管理與 AI 分析流程，整合 Provider abstraction 與 CI 測試",
+    metrics: "分析模組可切換 AI、Mock 與 Fallback 三種 Provider。",
     featured: false,
     images: [
       {
@@ -499,11 +464,9 @@ export const projects: Project[] = [
       contribution:
         "負責系統架構設計、後端 API、前端儀表板、AI Insights、股票資料整合與測試流程。",
       highlights: [
-        "JWT 身份驗證與帳號管理",
-        "支出、預算與月度財務統計",
-        "股票觀察清單與外部市場資料整合",
-        "設計 Provider abstraction，支援 AI / Mock / Fallback provider",
-        "建立 pytest、vitest 與 GitHub Actions CI 流程",
+        "彙整每月支出與預算統計",
+        "串接外部市場資料 API 更新股票資訊",
+        "在 GitHub Actions 執行 Pytest 與 Vitest",
       ],
       result: "完成可擴充財務分析平台，具備整合多資料來源與 AI 建議能力。",
       challenges: "需確保外部 API 不穩定時仍能維持系統可靠性。",
@@ -514,8 +477,7 @@ export const projects: Project[] = [
   {
     id: "language-learning-coach",
     name: "English-Japanese Learning Coach",
-    tagline:
-      "AI 個人化英日文學習平台，支援 SRS、錯題追蹤、教材匯入與 RAG 問答。",
+    tagline: "以每日英日文課程搭配間隔複習與教材問答。",
     role: "全端工程師",
     category: "learning",
     tier: "selected",
@@ -530,7 +492,7 @@ export const projects: Project[] = [
       "Playwright",
       "GitHub Actions",
     ],
-    metrics: "建立從課程、作答、錯題、複習到學習分析的完整學習閉環",
+    metrics: "串接作答、錯題重練與進度分析，完成前後端分離的 MVP。",
     featured: false,
     images: [
       {
@@ -558,11 +520,10 @@ export const projects: Project[] = [
       contribution:
         "負責課程、複習、錯題、教材與學習分析 API 設計，並完成前後端整合與測試流程。",
       highlights: [
-        "設計 SRS 間隔重複複習機制",
-        "實作 wrong answers 錯題本與重新挑戰流程",
-        "整合 RAG 素材問答流程",
-        "設計 lesson / review / progress / analytics API 契約",
-        "建立 pytest、Vitest、Playwright 與 GitHub Actions CI 驗證流程",
+        "以 SRS 安排間隔複習",
+        "匯入個人教材，透過 RAG 回答問題",
+        "設計課程、複習、進度與分析 API 契約",
+        "整合 Pytest、Vitest 與 Playwright 測試",
       ],
       result: "完成前後端分離的 AI 語言學習平台 MVP，可作為教育科技產品原型。",
       challenges:
@@ -576,8 +537,7 @@ export const projects: Project[] = [
   {
     id: "legacy-lens",
     name: "Legacy Lens — 遺留系統理解與重構輔助平台",
-    tagline:
-      "針對 Delphi / ERP 遺留系統設計的程式碼分析平台，協助工程師快速理解專案結構、資料流、依賴關係與潛在維護風險。",
+    tagline: "解析 Delphi ERP 的 PAS / DFM 檔案，盤點模組相依關係。",
     role: "全端工程師 / 系統設計",
     category: "enterprise",
     tier: "flagship",
@@ -592,8 +552,7 @@ export const projects: Project[] = [
       "Vitest",
       "GitHub Actions",
     ],
-    metrics:
-      "建立從專案上傳、背景分析、結果保存、風險盤點到 CI 驗證的完整工程分析流程",
+    metrics: "分析原型可保存模組摘要、維護風險清單與改善建議。",
     featured: true,
     showcase: {
       order: 3,
@@ -628,13 +587,10 @@ export const projects: Project[] = [
       contribution:
         "負責前後端架構設計、專案上傳流程、分析任務狀態管理、資料模型設計、分析結果儲存、錯誤碼設計、前端結果頁面與 CI 測試流程。並針對分析失敗、資料庫保存失敗與背景任務 timeout 建立可追蹤的錯誤處理機制。",
       highlights: [
-        "支援 Delphi PAS / DFM 專案檔案解析",
-        "建立專案上傳、背景分析與結果保存流程",
-        "整理模組摘要、依賴關係、風險清單與改善建議",
-        "設計分析任務 lifecycle 與階段化錯誤碼",
-        "支援分析失敗時的錯誤訊息保存與前端顯示",
-        "建立 Vitest、lint、build、docker smoke test 與 GitHub Actions CI 驗證流程",
-        "前端採用 100vh 工作台式版面，提升工程工具使用體驗",
+        "從 ZIP 或 Git URL 匯入專案並排入背景分析",
+        "以分階段錯誤碼區分解析失敗、任務逾時與儲存失敗",
+        "在前端顯示任務狀態與錯誤訊息",
+        "CI 涵蓋 Vitest、lint、建置與 Docker 煙霧測試",
       ],
       result:
         "完成一套接近實務情境的遺留系統分析平台原型，可用於展示企業系統維護、程式理解、自動化分析與前後端工程整合能力。",

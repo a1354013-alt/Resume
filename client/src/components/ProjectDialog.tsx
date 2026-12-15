@@ -77,7 +77,10 @@ export default function ProjectDialog({
   useBodyScrollLock(isVisible);
   useRestoreFocus(isVisible);
   useFocusTrap(dialogRef, isVisible);
-  useEscapeKey(onClose, isVisible);
+  useEscapeKey(() => {
+    // Let a nested lightbox handle Escape first.
+    if (!dialogRef.current?.querySelector('[role="dialog"]')) onClose();
+  }, isVisible);
 
   useEffect(() => {
     if (!isVisible) return;

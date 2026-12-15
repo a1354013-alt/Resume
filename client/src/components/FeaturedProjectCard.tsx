@@ -25,13 +25,12 @@ export default function FeaturedProjectCard({
 
   return (
     <article
-      className={
-        primary
-          ? "grid gap-5 rounded-2xl border border-cyan-400/35 bg-gradient-to-br from-cyan-950/70 via-slate-900 to-slate-950 p-5 shadow-xl shadow-cyan-950/30 md:col-span-2 lg:grid-cols-[4fr_5fr] lg:items-center lg:gap-8 lg:p-7"
-          : "flex flex-col gap-5 rounded-2xl border border-slate-700/70 bg-slate-900/70 p-5"
-      }
+      className={`rounded-2xl border border-slate-700/70 bg-slate-900/75 p-5 transition hover:border-cyan-400/50 hover:shadow-lg hover:shadow-cyan-950/30 ${primary ? "grid gap-5 md:col-span-2 lg:grid-cols-[4fr_5fr] lg:items-center lg:gap-8 lg:p-7" : "flex flex-col gap-5"}`}
     >
       <div className="flex flex-1 flex-col">
+        <span className="mb-2 text-xs font-semibold text-slate-400">
+          {project.tierLabel}
+        </span>
         <h3
           className={
             primary
@@ -87,9 +86,8 @@ export default function FeaturedProjectCard({
       <ProjectImageGallery
         images={project.images?.slice(0, 1)}
         projectName={project.name}
-        tier={project.tier}
-        heightClassName={primary ? "aspect-[2/1]" : "aspect-[2.4]"}
-        fit={primary ? "contain" : "cover-top"}
+        heightClassName={primary ? "aspect-[2/1]" : "aspect-video"}
+        fit="contain"
         className="shrink-0 rounded-lg border border-slate-600/35 bg-slate-950/70"
       />
     </article>

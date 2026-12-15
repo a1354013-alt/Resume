@@ -4,7 +4,6 @@ import {
   fireEvent,
   render,
   screen,
-  waitFor,
   within,
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -32,12 +31,30 @@ describe("ProjectsPage filtering", () => {
       "href",
       approvalCasePath
     );
+    const headings = () =>
+      all.getAllByRole("heading", { level: 3 }).map(item => item.textContent);
+    expect(headings()).toHaveLength(7);
+    expect(headings().sort()).toEqual(
+      projects
+        .filter(p => !p.showcase)
+        .map(p => p.name)
+        .sort()
+    );
+    const search = all.getByLabelText("Search projects");
+    await user.selectOptions(all.getByLabelText("Sort"), "name");
+    await user.type(search, "  ");
+    expect(headings()).toHaveLength(7);
+    await user.type(search, "企業簽核");
+    expect(headings()).toEqual(["企業簽核管理系統"]);
     expect(all.getByRole("link", { name: caseName })).toHaveAttribute(
       "href",
       approvalCasePath
     );
 
-    await user.type(all.getByLabelText("Search projects"), "no-matching-case");
+    await user.clear(search);
+    expect(headings()).toHaveLength(7);
+    await user.type(search, "no-matching-case");
+    expect(all.getByText(/找不到符合條件/)).toBeVisible();
     expect(all.queryByRole("link", { name: caseName })).toBeNull();
     expect(
       featured
@@ -124,6 +141,7 @@ describe("ProjectsPage filtering", () => {
 
     const list = within(getAllProjectsSection());
 
+    expect(list.getAllByRole("article")).toHaveLength(4);
     expect(list.getByText(productionProject.name)).toBeVisible();
     expect(list.queryByText(nonProductionProject.name)).toBeNull();
   });
@@ -149,116 +167,85 @@ describe("ProjectsPage filtering", () => {
 
     expect(list.getByText(pdf.name)).toBeVisible();
     expect(list.queryByText(smart.name)).toBeNull();
+
+    expect(list.getByRole("heading", { name: /Legacy Lens/ })).toBeVisible();
+    await user.click(list.getByRole("button", { name: "React" }));
+    expect(list.getAllByRole("article")).toHaveLength(1);
+    expect(list.getByRole("heading", { name: /Legacy Lens/ })).toBeVisible();
+    await user.click(list.getByRole("button", { name: "清除" }));
+    expect(list.getAllByRole("article")).toHaveLength(7);
+    expect(list.queryByRole("heading", { name: /Legacy Lens/ })).toBeNull();
   });
 });
 
 describe("ProjectsPage image gallery", () => {
-  test("renders 2-4 images when image data exists", async () => {
-    render(<ProjectsPage />);
-
-    const pdf = projects.find(p => p.id === "pdf-annotation-engine");
-    if (!pdf || !pdf.images) throw new Error("Seed project images missing");
-
-    const openButton = await screen.findByRole("button", {
+  const pdf = projects.find(p => p.id === "pdf-annotation-engine")!;
+  const images = pdf.images!;
+  function getCard() {
+    const button = screen.getByRole("button", {
       name: `Open project: ${pdf.name}`,
     });
+    return within(button.closest("article")!);
+  }
 
-    const card = openButton.closest("div");
-    if (!card) throw new Error("Project card container missing");
-
-    const imageButtons = within(card).getAllByRole("button", {
-      name: /Open image:/,
-    });
-
-    expect(imageButtons.length).toBeGreaterThanOrEqual(2);
-    expect(imageButtons.length).toBeLessThanOrEqual(4);
+  test("shows only the first image and the full screenshot count", () => {
+    render(<ProjectsPage />);
+    const card = getCard();
+    expect(card.getAllByRole("img")).toHaveLength(1);
+    const cover = card.getByAltText(images[0].alt);
+    expect(cover).toHaveAttribute("src", images[0].src);
+    expect(cover).toHaveClass("object-contain");
+    expect(cover.closest("[inert]")).toBeInTheDocument();
+    expect(card.getByText(`1 / ${images.length} 張畫面`)).toBeVisible();
+    expect(card.getByText(pdf.metrics)).toBeVisible();
+    expect(card.queryByText(pdf.details.result)).toBeNull();
   });
 
-  test("renders fallback placeholder when project has no images", async () => {
-    const projectWithoutImages = { ...projects[0], images: undefined };
+  test("shows no counter for a single screenshot", () => {
     render(
       <ProjectCard
-        project={projectWithoutImages}
-        getTierColor={() => ""}
+        project={{ ...pdf, images: images.slice(0, 1) }}
         onProjectClick={() => undefined}
       />
     );
-
-    const openButton = await screen.findByRole("button", {
-      name: `Open project: ${projectWithoutImages.name}`,
-    });
-
-    const card = openButton.closest("div");
-    if (!card) throw new Error("Project card container missing");
-
-    expect(within(card).getByText("系統畫面準備中")).toBeVisible();
+    expect(screen.queryByText(/張畫面/)).toBeNull();
   });
 
-  test("renders fallback placeholder when all images fail to load", async () => {
-    render(<ProjectsPage />);
-
-    const projectWithImages = projects.find(
-      project => project.id === "pdf-annotation-engine"
+  test("renders fallback placeholder when project has no images", () => {
+    render(
+      <ProjectCard
+        project={{ ...pdf, images: undefined }}
+        onProjectClick={() => undefined}
+      />
     );
-    if (!projectWithImages || !projectWithImages.images) {
-      throw new Error("Expected at least one seed project with images");
-    }
-
-    const openButton = await screen.findByRole("button", {
-      name: `Open project: ${projectWithImages.name}`,
-    });
-
-    const card = openButton.closest("div");
-    if (!card) throw new Error("Project card container missing");
-
-    for (let attempt = 0; attempt < 5; attempt += 1) {
-      const imageButtons = within(card).queryAllByRole("button", {
-        name: /Open image:/,
-      });
-
-      imageButtons.forEach(button => {
-        const img = within(button).getByRole("img");
-        fireEvent.error(img);
-      });
-
-      await Promise.resolve();
-    }
-
-    await waitFor(() => {
-      expect(within(card).getByText("系統畫面準備中")).toBeVisible();
-    });
+    expect(screen.getByText("系統畫面準備中")).toBeVisible();
   });
 
-  test("opens and closes lightbox from a project card image", async () => {
+  test("renders fallback placeholder when the cover fails", () => {
+    render(<ProjectsPage />);
+    const card = getCard();
+    fireEvent.error(card.getByAltText(images[0].alt));
+    expect(card.getByText("系統畫面準備中")).toBeVisible();
+  });
+
+  test("opens the complete gallery in the project dialog and restores focus on close", async () => {
     const user = userEvent.setup();
     render(<ProjectsPage />);
-
-    const pdf = projects.find(p => p.id === "pdf-annotation-engine");
-    if (!pdf || !pdf.images) throw new Error("Seed project images missing");
-
-    const openButton = await screen.findByRole("button", {
-      name: `Open project: ${pdf.name}`,
-    });
-
-    const card = openButton.closest("div");
-    if (!card) throw new Error("Project card container missing");
-
-    const imageButton = within(card).getByRole("button", {
-      name: `Open image: ${pdf.images[0].alt}`,
-    });
-
-    await user.click(imageButton);
-
+    const button = getCard().getByRole("button", { name: /Open project:/ });
+    await user.click(button);
+    const dialog = within(screen.getByRole("dialog", { name: pdf.name }));
+    const screenshots = dialog.getAllByRole("button", { name: /Open image:/ });
+    expect(screenshots).toHaveLength(images.length);
+    await user.click(screenshots[1]);
     expect(screen.getByRole("dialog", { name: /lightbox/i })).toBeVisible();
-
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog", { name: /lightbox/i })).toBeNull();
-
-    await user.click(imageButton);
-    expect(screen.getByRole("dialog", { name: /lightbox/i })).toBeVisible();
-
+    expect(screen.getByRole("dialog", { name: pdf.name })).toBeVisible();
+    await user.click(screenshots[0]);
     await user.click(screen.getByRole("button", { name: /close lightbox/i }));
-
     expect(screen.queryByRole("dialog", { name: /lightbox/i })).toBeNull();
+    await user.click(dialog.getByRole("button", { name: "關閉對話框" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(button).toHaveFocus();
   });
 });
