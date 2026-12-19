@@ -1,3 +1,4 @@
+import { useCardEntrance } from "@/hooks/useCardEntrance";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "wouter";
 import ProjectImageGallery from "@/components/ProjectImageGallery";
@@ -17,8 +18,12 @@ export default function ProjectCard({
   const actionClass =
     "text-left transition-colors after:absolute after:inset-0 after:z-20 after:rounded-2xl hover:text-cyan-300 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-cyan-300";
 
+  const cardRef = useCardEntrance();
   return (
-    <article className="relative flex min-w-0 flex-col rounded-2xl border border-slate-700/70 bg-slate-900/75 p-4 transition hover:border-cyan-400/50 hover:shadow-lg hover:shadow-cyan-950/30 sm:p-5">
+    <article
+      ref={cardRef}
+      className="relative flex min-w-0 flex-col rounded-2xl border border-slate-700/70 bg-slate-900/75 p-4 portfolio-project sm:p-5"
+    >
       {/* The heading action covers the card. The full gallery is available in the detail view. */}
       <div className="relative" inert>
         <ProjectImageGallery

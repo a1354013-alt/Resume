@@ -1,3 +1,5 @@
+import ParticleBackground from "./ParticleBackground";
+import OrbitalLines from "./OrbitalLines";
 import { Link } from "wouter";
 import { ArrowDown, FileText, Github } from "lucide-react";
 import { profile } from "@/data/profile";
@@ -11,8 +13,9 @@ export default function HeroSection() {
     <section
       id="hero"
       aria-labelledby="position"
-      className="border-b border-white/10 bg-[radial-gradient(ellipse_at_82%_28%,#132e49,transparent_55%)]"
+      className="portfolio-hero relative isolate overflow-hidden border-b border-white/10"
     >
+      <ParticleBackground />
       <div className="container">
         <div className="grid items-center gap-6 py-9 md:py-12 lg:grid-cols-[3fr_2fr]">
           <div>
@@ -63,13 +66,16 @@ export default function HeroSection() {
               </a>
             </div>
           </div>
-          <img
-            src={import.meta.env.BASE_URL + "erp-stack.svg"}
-            alt=""
-            width="480"
-            height="340"
-            className="hidden w-full lg:block"
-          />
+          <div className="relative hidden lg:block">
+            <OrbitalLines />
+            <img
+              src={import.meta.env.BASE_URL + "erp-stack.svg"}
+              alt=""
+              width="480"
+              height="340"
+              className="relative w-full"
+            />
+          </div>
         </div>
         <dl className="grid grid-cols-[1fr_1.55fr_1.15fr] divide-x divide-white/15 border-t border-white/15 py-6 text-center sm:grid-cols-3 sm:py-8">
           {outcomes.map(([value, label]) => (

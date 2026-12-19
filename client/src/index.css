@@ -555,3 +555,155 @@
     @apply text-2xl font-bold text-white sm:text-3xl;
   }
 }
+
+.portfolio-hero {
+  background:
+    radial-gradient(ellipse at 78% 33%, #123956 0%, transparent 43%),
+    radial-gradient(ellipse at 95% 76%, #30215a99, transparent 39%),
+    radial-gradient(ellipse at 14% 6%, #1d305766, transparent 49%), #091323;
+}
+.hero-particles {
+  background-image:
+    radial-gradient(1px at 14% 26%, #c1f1ffa8, transparent),
+    radial-gradient(1.5px at 72% 12%, #abceff9c, transparent),
+    radial-gradient(1px at 48% 75%, #a1dfffab, transparent),
+    radial-gradient(1.25px at 84% 52%, #d3b7ff85, transparent);
+  background-size:
+    173px 127px,
+    261px 193px,
+    197px 143px,
+    223px 157px;
+  mask-image: linear-gradient(105deg, #000, #0005 24%, #000 60%);
+}
+.hero-particles span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #81e7ff;
+  box-shadow: 0 0 7px 1px #43d5ff8c;
+  opacity: 0.64;
+}
+.hero-particles span:nth-child(3n) {
+  background: #c1acff;
+  box-shadow: 0 0 8px 1px #a682ff80;
+}
+.hero-orbits {
+  transform: scale(1.08);
+}
+.orbit-marker {
+  transform-origin: 0 0;
+}
+#structure {
+  background:
+    radial-gradient(ellipse at 5% 20%, #0d688326, transparent 43%),
+    radial-gradient(ellipse at 97% 70%, #622ca327, transparent 42%);
+}
+.portfolio-project {
+  background-image: linear-gradient(
+    135deg,
+    #29b9e30a,
+    transparent 46%,
+    #955bea0a
+  );
+}
+.portfolio-project:focus-within {
+  border-color: #62dafa99;
+}
+@media (hover: hover) and (pointer: fine) {
+  .portfolio-project:hover {
+    border-color: #62dafa99;
+    box-shadow:
+      0 10px 32px #020a1970,
+      0 0 20px #31c8ff19,
+      inset 0 0 16px #57bfff08;
+  }
+}
+@keyframes particle-drift {
+  from {
+    transform: translate(-7px, 8px);
+    opacity: 0.32;
+  }
+  to {
+    transform: translate(14px, -18px);
+    opacity: 0.75;
+  }
+}
+@keyframes project-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-particles[data-visible] span {
+    animation: particle-drift 12s ease-in-out infinite alternate;
+  }
+  .hero-particles[data-visible] span:nth-child(even) {
+    animation-duration: 17s;
+    animation-direction: alternate-reverse;
+  }
+  .hero-particles[data-visible] ~ .container .orbit-marker {
+    animation: orbital-rotate 50s linear infinite;
+  }
+  .hero-particles[data-visible]
+    ~ .container
+    .hero-orbits
+    > g:last-child
+    .orbit-marker {
+    animation-direction: reverse;
+    animation-duration: 65s;
+    animation-delay: -29s;
+  }
+  .portfolio-project {
+    transition:
+      border-color 0.22s,
+      box-shadow 0.22s,
+      translate 0.22s;
+  }
+  .portfolio-project[data-entered] {
+    animation: project-enter 0.46s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  }
+  @media (min-width: 1024px) {
+    .portfolio-project:nth-child(2) {
+      animation-delay: 70ms;
+    }
+    .portfolio-project:nth-child(3) {
+      animation-delay: 140ms;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .portfolio-project:hover {
+      translate: 0 -3px;
+    }
+  }
+  @media (max-width: 767px) {
+    .hero-particles span:nth-child(n + 6) {
+      display: none;
+    }
+    .portfolio-project[data-entered] {
+      animation-duration: 0.32s;
+    }
+  }
+  /* Transformed ancestors would constrain the gallery's fixed lightbox. */
+  .portfolio-project:has([role="dialog"]),
+  .portfolio-project:has(:focus-visible) {
+    animation-duration: 0s;
+    animation-delay: 0s;
+    transition: none;
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-project img,
+  .portfolio-project button > div {
+    transition: none;
+  }
+  .portfolio-project img {
+    scale: 1;
+  }
+  .page-fade-in {
+    animation: none;
+  }
+}

@@ -1,3 +1,4 @@
+import { useCardEntrance } from "@/hooks/useCardEntrance";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "wouter";
 import ProjectImageGallery from "@/components/ProjectImageGallery";
@@ -25,9 +26,11 @@ export default function FeaturedProjectCard({
     </>
   );
 
+  const cardRef = useCardEntrance();
   return (
     <article
-      className={`rounded-2xl border border-slate-700/70 bg-slate-900/75 p-5 transition hover:border-cyan-400/50 hover:shadow-lg hover:shadow-cyan-950/30 ${primary ? "grid gap-5 md:col-span-2 lg:grid-cols-[4fr_5fr] lg:items-center lg:gap-8 lg:p-7" : compact ? "flex flex-col gap-5 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:items-center" : "flex flex-col gap-5"}`}
+      ref={cardRef}
+      className={`rounded-2xl border border-slate-700/70 bg-slate-900/75 p-5 portfolio-project ${primary ? "grid gap-5 md:col-span-2 lg:grid-cols-[4fr_5fr] lg:items-center lg:gap-8 lg:p-7" : compact ? "flex flex-col gap-5 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:items-center" : "flex flex-col gap-5"}`}
     >
       <div className="flex flex-1 flex-col">
         <span className="mb-2 text-xs font-semibold text-slate-400">
