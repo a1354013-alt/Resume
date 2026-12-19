@@ -72,3 +72,41 @@ test("shows the three case narratives, approval route, previews and detail dialo
     expect(opener).toHaveFocus();
   }
 });
+
+test("connects ERP cases, architecture layers and contact actions", () => {
+  render(<Home />);
+  const practice = within(
+    screen.getByRole("region", { name: "企業實戰與技術成果" })
+  );
+  expect(
+    practice.getByRole("link", { name: "查看完整工作經歷" })
+  ).toHaveAttribute("href", "/experience");
+  const timeline = within(
+    practice.getByRole("list", { name: "技術案例時間軸" })
+  );
+  expect(timeline.getAllByRole("heading").map(h => h.textContent)).toEqual([
+    "跨模組資料一致性",
+    "正式環境可靠性",
+    "營造業 ERP 導入",
+  ]);
+  const skills = within(screen.getByRole("region", { name: "核心技術能力" }));
+  expect(
+    skills.getAllByRole("heading", { level: 3 }).map(h => h.textContent)
+  ).toEqual([
+    "Legacy System Analysis",
+    "Frontend",
+    "Backend",
+    "Data & Reliability",
+  ]);
+  for (const tech of ["Delphi", "Vue 3", "Go", "SQL Server"])
+    expect(skills.getByText(tech)).toBeVisible();
+  const contact = within(screen.getByRole("region", { name: "聯絡方式" }));
+  expect(contact.getByText(profile.location)).toBeVisible();
+  const { email, linkedin, github } = profile.contact;
+  for (const [name, href] of [
+    [email, "mailto:" + email],
+    ["LinkedIn", linkedin],
+    ["GitHub", github],
+  ])
+    expect(contact.getByRole("link", { name })).toHaveAttribute("href", href);
+});

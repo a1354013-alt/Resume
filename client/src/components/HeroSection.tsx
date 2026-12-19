@@ -4,7 +4,7 @@ import { Link } from "wouter";
 import { ArrowDown, FileText, Github } from "lucide-react";
 import { profile } from "@/data/profile";
 const outcomes = [
-  ["4+ 年", "ERP 系統開發經驗"],
+  [profile.erpExperience, "ERP 系統開發經驗"],
   ["26 秒 → 1 秒內", "簽核關鍵頁面查詢時間"],
   ["4 大", "ERP 核心模組開發與 Web 化"],
 ];
