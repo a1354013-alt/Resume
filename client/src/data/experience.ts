@@ -25,15 +25,15 @@ export const experienceTimeline: WorkExperience[] = [
     title: "軟體工程師",
     company: "中程資訊顧問有限公司（電腦軟體服務業）",
     role: "軟體工程師",
-    period: "2022/8~仍在職",
+    period: "2022/08 至今",
     stage: "software-engineering",
     bullets: [
-      "主導 Delphi ERP 系統現代化，轉換為 Vue3 + Go Web 架構。",
-      "建立 RESTful API 並整合前後端系統。",
-      "重構複雜商業邏輯，提升系統可維護性。",
-      "參與皇昌營造、德昌營造等客戶 ERP 導入、教育訓練與問題排查，協助團隊完成需求對齊與上線支援。",
-      "企業正式環境以 Microsoft SQL Server 為主，公開展示版本則以 MySQL 隔離示範資料。",
-      "重新設計查詢流程，將關鍵頁面由 26 秒優化至 1 秒內。",
+      "參與工程變更、預算採購估驗、高階簽核及人事出勤四大 ERP 核心模組的維護、開發與 Web 化，逐步將 Delphi 商業邏輯轉換至 Vue 3、Go 與 RESTful API 架構。",
+      "分析簽核網站的 N+1 Query 瓶頸，將逐筆查詢改為批次查詢，讓關鍵頁面回應時間由 26 秒縮短至 1 秒內。",
+      "設計多關卡簽核、角色權限與流程狀態管理，防止同一關卡重複簽核。",
+      "處理工程變更、預算、採購合約與估驗請款之間的資料一致性問題。",
+      "參與營造業 ERP 系統導入，分析客戶需求、轉換歷史資料並協助教育訓練。",
+      "排查正式環境的記憶體洩漏、操作流程異常及隱藏字元造成的跨系統資料問題。",
     ],
     technologies: ["Delphi", "Vue 3", "Go", "RESTful API", "SQL Server"],
   },
@@ -120,22 +120,13 @@ export const experienceTimeline: WorkExperience[] = [
   },
 ];
 
-export const featuredResumeExperience = {
-  role: experienceTimeline[0],
-  bullets: [
-    experienceTimeline[0].bullets[0],
-    experienceTimeline[0].bullets[1],
-    experienceTimeline[0].bullets[3],
-    experienceTimeline[0].bullets[5],
-  ],
-};
-
+export const currentJob = experienceTimeline[0];
 export const experienceProgression = [
   "產品設計與製造流程",
   "平面與網頁設計",
   "ERP 系統開發與重構",
-  "Legacy 現代化與 AI 技術延伸",
+  "企業系統現代化",
 ];
 
 export const earlierExperienceSummary =
-  "過去曾歷經產品設計、平面設計、網頁設計與教學助理等跨領域工作，因此在系統設計時能同時理解工程邏輯、使用情境與第一線操作痛點。";
+  "曾從事產品設計、平面與網頁設計及教學支援工作。";

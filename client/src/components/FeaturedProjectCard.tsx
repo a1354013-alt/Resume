@@ -4,6 +4,7 @@ import ProjectImageGallery from "@/components/ProjectImageGallery";
 import type { Project } from "@/data/projects";
 
 interface FeaturedProjectCardProps {
+  compact?: boolean;
   project: Project;
   showcase: NonNullable<Project["showcase"]>;
   onOpen: (project: Project) => void;
@@ -12,11 +13,12 @@ interface FeaturedProjectCardProps {
 export default function FeaturedProjectCard({
   project,
   showcase,
+  compact = false,
   onOpen,
 }: FeaturedProjectCardProps) {
-  const primary = showcase.order === 1;
+  const primary = !compact && showcase.order === 1;
   const actionClass =
-    "inline-flex w-fit items-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300";
+    "border border-sky-400/40 text-sky-200 hover:bg-sky-500/10 inline-flex w-fit items-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300";
   const action = (
     <>
       查看案例 <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -25,11 +27,11 @@ export default function FeaturedProjectCard({
 
   return (
     <article
-      className={`rounded-2xl border border-slate-700/70 bg-slate-900/75 p-5 transition hover:border-cyan-400/50 hover:shadow-lg hover:shadow-cyan-950/30 ${primary ? "grid gap-5 md:col-span-2 lg:grid-cols-[4fr_5fr] lg:items-center lg:gap-8 lg:p-7" : "flex flex-col gap-5"}`}
+      className={`rounded-2xl border border-slate-700/70 bg-slate-900/75 p-5 transition hover:border-cyan-400/50 hover:shadow-lg hover:shadow-cyan-950/30 ${primary ? "grid gap-5 md:col-span-2 lg:grid-cols-[4fr_5fr] lg:items-center lg:gap-8 lg:p-7" : compact ? "flex flex-col gap-5 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:items-center" : "flex flex-col gap-5"}`}
     >
       <div className="flex flex-1 flex-col">
         <span className="mb-2 text-xs font-semibold text-slate-400">
-          {project.tierLabel}
+          {showcase.focus}
         </span>
         <h3
           className={
@@ -38,21 +40,25 @@ export default function FeaturedProjectCard({
               : "text-xl font-bold text-white"
           }
         >
-          {project.name}
+          {compact ? project.name.split(" — ")[0] : project.name}
         </h3>
         <dl
           className={`mt-4 space-y-3 text-sm leading-relaxed text-slate-200 ${primary ? "sm:text-base" : ""}`}
         >
           <div>
-            <dt className="text-xs font-semibold text-cyan-300">我的貢獻</dt>
+            <dt className="text-xs font-semibold text-sky-300">問題</dt>
+            <dd className="mt-1">{showcase.problem}</dd>
+          </div>
+          <div>
+            <dt className="text-xs font-semibold text-sky-300">我的貢獻</dt>
             <dd className="mt-1">{showcase.contribution}</dd>
           </div>
           <div>
-            <dt className="text-xs font-semibold text-cyan-300">成果</dt>
+            <dt className="text-xs font-semibold text-sky-300">成果</dt>
             <dd className="mt-1">{showcase.result}</dd>
           </div>
         </dl>
-        <ul aria-label="主要技術" className="mt-4 flex flex-wrap gap-2">
+        <ul aria-label="主要技術" className="mt-auto flex flex-wrap gap-2 pt-4">
           {showcase.technologies.map(technology => (
             <li
               key={technology}
@@ -62,12 +68,12 @@ export default function FeaturedProjectCard({
             </li>
           ))}
         </ul>
-        <div className="mt-auto pt-5">
+        <div className="pt-5">
           {project.casePath ? (
             <Link
               href={project.casePath}
               aria-label={`查看案例：${project.name}`}
-              className={`${actionClass} bg-cyan-300 text-slate-950 hover:bg-cyan-200`}
+              className={actionClass}
             >
               {action}
             </Link>
@@ -76,7 +82,7 @@ export default function FeaturedProjectCard({
               type="button"
               onClick={() => onOpen(project)}
               aria-label={`查看案例：${project.name}`}
-              className={`${actionClass} border border-cyan-500/40 text-cyan-200 hover:bg-cyan-500/15`}
+              className={actionClass}
             >
               {action}
             </button>
@@ -88,7 +94,11 @@ export default function FeaturedProjectCard({
         projectName={project.name}
         heightClassName={primary ? "aspect-[2/1]" : "aspect-video"}
         fit="contain"
-        className="shrink-0 rounded-lg border border-slate-600/35 bg-slate-950/70"
+        className={
+          compact
+            ? "order-first shrink-0 rounded-lg bg-slate-950/70"
+            : "shrink-0 rounded-lg border border-slate-600/35 bg-slate-950/70"
+        }
       />
     </article>
   );

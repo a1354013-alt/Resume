@@ -13,8 +13,7 @@ const summary = [
   { label: "原本的問題", content: project.details.problem },
   {
     label: "我負責的部分",
-    content:
-      "我設計簽核狀態流轉與角色權限，並實作重複簽核防護、進度與歷程查詢。",
+    content: project.showcase!.contribution,
   },
   { label: "完成的成果", content: project.metrics },
 ];

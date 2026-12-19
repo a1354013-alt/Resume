@@ -14,6 +14,8 @@ export interface Project {
   casePath?: string;
   showcase?: {
     order: number;
+    focus: string;
+    problem: string;
     contribution: string;
     result: string;
     technologies: string[];
@@ -54,9 +56,12 @@ export const projects: Project[] = [
     featured: true,
     showcase: {
       order: 2,
-      contribution: "我負責前後端整合，設計角色權限、資料驗證與流程狀態控制。",
-      result: "將變更申請、預算調整與狀態追蹤整合到同一套 Web 系統。",
-      technologies: ["Go", "Vue", "SQL Server"],
+      focus: "企業 ERP 現代化",
+      problem: "工程變更後，預算與採購的數量、單價容易出現落差。",
+      contribution:
+        "將 Delphi 流程移至 Web，依申請、預算審核和發包狀態驗證資料。",
+      result: "可逐項核對工料的預算與採購金額，追蹤變更進度。",
+      technologies: ["Vue 3", "Go", "SQL Server"],
     },
     productionEnvironment: "Microsoft SQL Server",
     demoEnvironment: "MySQL",
@@ -174,9 +179,12 @@ export const projects: Project[] = [
     casePath: approvalCasePath,
     showcase: {
       order: 1,
-      contribution: "我負責簽核狀態、角色權限、重複簽核防護與進度查詢。",
-      result: "完成可查看目前關卡與處理結果的多關卡簽核流程。",
-      technologies: ["Go", "Vue", "SQL Server"],
+      focus: "企業流程與系統可靠性",
+      problem: "多關卡簽核須避免越權與重複操作，逐筆查詢也拖慢頁面。",
+      contribution:
+        "依角色權限與關卡狀態防止重複簽核，將 N+1 查詢改為批次讀取。",
+      result: "可追蹤各關簽核歷程與處理結果，減少查詢時的資料庫往返。",
+      technologies: ["Vue 3", "Go", "SQL Server"],
     },
     productionEnvironment: "Microsoft SQL Server",
     demoEnvironment: "MySQL",
@@ -538,7 +546,7 @@ export const projects: Project[] = [
     id: "legacy-lens",
     name: "Legacy Lens — 遺留系統理解與重構輔助平台",
     tagline: "解析 Delphi ERP 的 PAS / DFM 檔案，盤點模組相依關係。",
-    role: "全端工程師 / 系統設計",
+    role: "個人開發 / 全端工程師與系統設計",
     category: "enterprise",
     tier: "flagship",
     tierLabel: "旗艦作品",
@@ -556,10 +564,11 @@ export const projects: Project[] = [
     featured: true,
     showcase: {
       order: 3,
+      focus: "個人開發・重構輔助平台原型",
+      problem: "接手 Delphi 專案時，難以從分散的程式與表單掌握模組關係。",
       contribution:
-        "我負責專案匯入、背景分析的狀態與錯誤處理，以及結果保存和呈現。",
-      result:
-        "完成可從程式碼匯入追蹤到分析結果的原型，可檢視模組相依與維護風險。",
+        "以背景任務解析 PAS、DFM 檔案，分別處理解析、逾時與儲存錯誤。",
+      result: "可檢視專案結構、模組相依性與維護風險，並追蹤分析狀態。",
       technologies: ["TypeScript", "React", "Node.js"],
     },
     images: [
@@ -592,8 +601,7 @@ export const projects: Project[] = [
         "在前端顯示任務狀態與錯誤訊息",
         "CI 涵蓋 Vitest、lint、建置與 Docker 煙霧測試",
       ],
-      result:
-        "完成一套接近實務情境的遺留系統分析平台原型，可用於展示企業系統維護、程式理解、自動化分析與前後端工程整合能力。",
+      result: "完成遺留系統分析原型，可檢視專案結構、模組相依關係與維護風險。",
       challenges:
         "需處理遺留程式格式不一致、單檔解析失敗、背景任務 timeout、資料庫保存失敗與前後端 API 契約同步問題，並避免單一錯誤導致整個分析流程中斷。",
       nextSteps:
@@ -647,3 +655,7 @@ export const projects: Project[] = [
   //   },
   // },
 ];
+
+export const showcaseProjects = projects.flatMap(project =>
+  project.showcase ? [{ project, showcase: project.showcase }] : []
+);

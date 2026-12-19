@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { ChevronDown, Search, X } from "lucide-react";
 import { Link } from "wouter";
-import { projects, type Project } from "@/data/projects";
+import { projects, showcaseProjects, type Project } from "@/data/projects";
 import FeaturedProjectCard from "@/components/FeaturedProjectCard";
 import ProjectDialog from "@/components/ProjectDialog";
 import ProjectCard from "@/components/ProjectCard";
@@ -19,11 +19,9 @@ const tierOrder: Record<Project["tier"], number> = {
   selected: 2,
 };
 
-const featuredProjects = projects
-  .flatMap(project =>
-    project.showcase ? [{ project, showcase: project.showcase }] : []
-  )
-  .sort((a, b) => a.showcase.order - b.showcase.order);
+const featuredProjects = [...showcaseProjects].sort(
+  (a, b) => a.showcase.order - b.showcase.order
+);
 
 const tierOptions: Array<{ value: TierFilter; label: string }> = [
   { value: "all", label: "全部作品" },

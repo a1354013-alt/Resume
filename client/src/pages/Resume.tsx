@@ -3,18 +3,13 @@ import { Link } from "wouter";
 import { ExternalLink, Github, Linkedin, Mail } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
-import StarFieldBackground from "@/components/StarFieldBackground";
 import PageAnchorNav, { type PageAnchor } from "@/components/PageAnchorNav";
 import { profile } from "@/data/profile";
 import {
   certificationGroups,
   type CertificationItem,
 } from "@/data/certifications";
-import {
-  earlierExperienceSummary,
-  experienceTimeline,
-  featuredResumeExperience,
-} from "@/data/experience";
+import { earlierExperienceSummary, currentJob } from "@/data/experience";
 
 function ResumeLink({
   href,
@@ -219,10 +214,6 @@ const skills = [
 
 export default function Resume() {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
-  const earlierRoles = experienceTimeline
-    .slice(1)
-    .map(job => job.title)
-    .join(" / ");
 
   return (
     <>
@@ -232,9 +223,7 @@ export default function Resume() {
         canonicalPath="/resume"
       />
 
-      <div className="min-h-screen bg-gradient-to-b from-slate-950 via-black to-slate-950 page-fade-in">
-        <StarFieldBackground />
-
+      <div className="min-h-screen bg-[#0a111d]">
         <div className="relative z-10">
           <nav className="sticky top-0 z-50 border-b border-cyan-500/10 bg-slate-950/60 backdrop-blur-md">
             <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
@@ -272,28 +261,19 @@ export default function Resume() {
             </div>
           </nav>
 
-          <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-8 px-6 pb-16 pt-16 xl:grid-cols-[180px_minmax(0,1fr)]">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-8 px-6 pb-16 pt-8 xl:grid-cols-[180px_minmax(0,1fr)]">
             <PageAnchorNav anchors={resumeAnchors} />
 
             <div className="min-w-0 space-y-10 xl:max-w-4xl">
               <header className="space-y-5">
                 <div className="space-y-3">
                   <p className="font-mono text-sm text-cyan-300">
-                    ERP Modernization / Legacy Refactor / Full-Stack Development
+                    {profile.titleEn}
                   </p>
-                  <h1
-                    className="text-3xl font-bold text-cyan-400 sm:text-4xl md:text-5xl"
-                    style={{ fontFamily: "'Orbitron', monospace" }}
-                  >
-                    {profile.name}
+                  <h1 className="text-3xl font-bold text-white sm:text-4xl md:text-5xl">
+                    {profile.name} {profile.nameEn}
                   </h1>
-                  <p className="text-xl text-slate-200">
-                    全端工程師｜ERP 現代化｜Legacy System Refactor
-                  </p>
-                  <p className="leading-relaxed text-slate-300">
-                    這份履歷保留最核心的工程能力與代表成果，聚焦 ERP
-                    系統開發、舊系統重構、資料流整理與跨部門落地經驗。
-                  </p>
+                  <p className="text-xl text-slate-200">{profile.title}</p>
                 </div>
 
                 <div className="flex flex-wrap gap-3 pt-2">
@@ -317,10 +297,7 @@ export default function Resume() {
 
               <Section id="summary" title="個人摘要">
                 <p className="leading-relaxed text-slate-300">
-                  目前擔任 ERP 軟體工程師，擅長從 Delphi
-                  遺留系統、資料庫結構與實際流程中反推商業邏輯，並將其整理為可維護、可擴充的
-                  Web
-                  化方案。過去累積的設計與現場溝通背景，讓我能同時兼顧技術穩定性與使用者情境。
+                  具備四年以上 ERP 系統開發經驗。{profile.summary}
                 </p>
               </Section>
 
@@ -346,34 +323,18 @@ export default function Resume() {
                           目前職位
                         </p>
                         <h3 className="mt-2 text-xl font-semibold text-slate-100">
-                          {featuredResumeExperience.role.title}
+                          {currentJob.title}
                         </h3>
-                        <p className="text-slate-200">
-                          {featuredResumeExperience.role.company}
-                        </p>
-                        <p className="text-sm text-slate-400">
-                          {featuredResumeExperience.role.role}
-                        </p>
+                        <p className="text-slate-200">{currentJob.company}</p>
                       </div>
 
                       <p className="text-left text-sm text-slate-400 md:text-right">
-                        {featuredResumeExperience.role.period}
+                        {currentJob.period}
                       </p>
                     </div>
 
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {featuredResumeExperience.role.technologies?.map(tech => (
-                        <span
-                          key={tech}
-                          className="rounded-full border border-cyan-500/20 bg-slate-900/40 px-3 py-1 text-xs text-cyan-100"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
                     <ol className="mt-5 space-y-2 leading-relaxed text-slate-300">
-                      {featuredResumeExperience.bullets.map((item, index) => (
+                      {currentJob.bullets.map((item, index) => (
                         <li key={item}>
                           {index + 1}. {item}
                         </li>
@@ -381,17 +342,9 @@ export default function Resume() {
                     </ol>
                   </article>
 
-                  <article className="rounded-2xl border border-slate-700/35 bg-slate-900/35 p-5">
-                    <h3 className="text-lg font-semibold text-slate-100">
-                      其他職涯背景
-                    </h3>
-                    <p className="mt-3 leading-relaxed text-slate-300">
-                      {earlierExperienceSummary}
-                    </p>
-                    <p className="mt-3 text-sm text-slate-400">
-                      {earlierRoles}
-                    </p>
-                  </article>
+                  <p className="text-sm text-slate-400">
+                    {earlierExperienceSummary}
+                  </p>
 
                   <Link
                     href="/experience"
@@ -406,22 +359,15 @@ export default function Resume() {
               <Section id="achievements" title="技術成果">
                 <div className="grid gap-4 md:grid-cols-2">
                   <article className="rounded-xl border border-slate-700/30 bg-slate-900/35 p-5">
-                    <p className="mb-2 font-mono text-sm text-cyan-300">
-                      Performance Optimization
-                    </p>
                     <h3 className="mb-3 text-lg font-semibold text-slate-100">
-                      N+1 Query 效能優化
+                      Delphi 重複點擊防護
                     </h3>
                     <p className="leading-relaxed text-slate-300">
-                      重新設計查詢流程後，將關鍵頁面回應時間由 26 秒壓縮至 1
-                      秒內，同時降低資料庫 round-trip 與系統負載。
+                      操作執行期間鎖定事件，避免快速連點重複寫入資料，並在例外發生後恢復操作狀態。
                     </p>
                   </article>
 
                   <article className="rounded-xl border border-slate-700/30 bg-slate-900/35 p-5">
-                    <p className="mb-2 font-mono text-sm text-cyan-300">
-                      Root Cause Analysis
-                    </p>
                     <h3 className="mb-3 text-lg font-semibold text-slate-100">
                       跨系統資料異常排查
                     </h3>

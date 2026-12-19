@@ -1,9 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import SEOHead from "@/components/SEOHead";
 import { Link } from "wouter";
 import { profile } from "@/data/profile";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
-import StarFieldBackground from "@/components/StarFieldBackground";
 import PageAnchorNav, { type PageAnchor } from "@/components/PageAnchorNav";
 
 type BiographySection = {
@@ -12,7 +11,6 @@ type BiographySection = {
   subtitle?: string;
   paragraphs: string[];
   bullets?: { label: string; items: string[] }[];
-  callout?: { title: string; body: string };
 };
 
 const biographyAnchors: PageAnchor[] = [
@@ -26,38 +24,6 @@ const biographyAnchors: PageAnchor[] = [
 ];
 
 export default function Biography() {
-  const [displayedText, setDisplayedText] = useState("");
-  const fullText = `${profile.name}${profile.nameEn ? `  ${profile.nameEn}` : ""}`;
-
-  useEffect(() => {
-    let index = 0;
-    let lastTime = 0;
-    const speed = 60;
-    let rafId: number | null = null;
-    let cancelled = false;
-
-    const animate = (currentTime: number) => {
-      if (cancelled) return;
-      if (lastTime === 0) lastTime = currentTime;
-
-      if (currentTime - lastTime >= speed) {
-        if (index < fullText.length) {
-          setDisplayedText(fullText.substring(0, index + 1));
-          index++;
-          lastTime = currentTime;
-        }
-      }
-
-      if (index < fullText.length) rafId = requestAnimationFrame(animate);
-    };
-
-    rafId = requestAnimationFrame(animate);
-    return () => {
-      cancelled = true;
-      if (rafId != null) cancelAnimationFrame(rafId);
-    };
-  }, [fullText]);
-
   const sections = useMemo<BiographySection[]>(
     () => [
       {
@@ -69,10 +35,6 @@ export default function Biography() {
           "工作過程中明確發現對軟體開發的熱忱，因此投入職訓局接受為期半年的網頁設計與網路應用訓練，並以第一名成績結業。這段跨領域學習不僅建立起程式開發的基礎，也養成了同時兼顧工程邏輯與使用者體驗的系統設計觀。",
           "目前擔任 ERP 系統開發工程師，負責系統功能開發、維護與重構。在長時間接觸企業系統的過程中，淬鍊出一套以「穩定、可維護、可落地」為優先的開發思維，並持續在實務中驗證解決問題的能力。",
         ],
-        callout: {
-          title: "核心價值定位",
-          body: "「遺留系統邏輯翻譯機 × 高風險需求技術顧問」——面對複雜且具有歷史包袱的系統，我會透過理解底層架構與業務邏輯，找出務實且可落地的解決方案。",
-        },
       },
       {
         id: "legacy-debugging",
@@ -84,11 +46,11 @@ export default function Biography() {
         ],
         bullets: [
           {
-            label: "關鍵除錯經驗（保留完整技術細節）",
+            label: "關鍵除錯經驗",
             items: [
               "精準定位記憶體洩漏（Memory Leak）：簽核模組在長時間運作後經常發生當機；透過追蹤物件生命週期，逐一排查動態建立的元件，最終精準定位並修正未正確釋放的程式段落。修正後，伺服器運作恢復穩定，當機頻率與相關客訴量皆大幅降低。",
-              "梳理 Delphi 遺留系統與防錯設計（Delphi 防重複點擊）：曾處理因使用者快速重複點擊所導致的隱蔽資料異常；逐行梳理既有 Delphi 程式碼後，重新設計事件流程，並導入執行狀態鎖定（避免重複觸發）與完善的例外回復機制。修正後，相關流程異常完全消失，有效降低誤操作帶來的資料錯誤風險。",
-              "採發合約異常之根因分析（EB_SPECI / CRLF 問題）：工程變更轉入採發系統時，發生部分數量未正確轉入、影響後續採購與金額計算；在排除 Delphi 程式邏輯錯誤後，轉向資料層追查。透過字串長度與逐字 ASCII 解析，揪出 EB_SPECI 欄位尾端夾帶隱藏 CR/LF 字元；完成歷史資料清洗，並實作統一字串淨化機制（Trim + Replace CR/LF），從源頭根絕資料污染，確保跨系統拋轉與採購帳務的絕對準確。",
+              "梳理 Delphi 遺留系統與防錯設計（Delphi 防重複點擊）：曾處理因使用者快速重複點擊所導致的隱蔽資料異常；逐行梳理既有 Delphi 程式碼後，重新設計事件流程，並導入執行狀態鎖定（避免重複觸發）與完善的例外回復機制。修正後，降低誤操作帶來的資料錯誤風險。",
+              "採發合約異常之根因分析（EB_SPECI / CRLF 問題）：工程變更轉入採發系統時，發生部分數量未正確轉入、影響後續採購與金額計算；在排除 Delphi 程式邏輯錯誤後，轉向資料層追查。透過字串長度與逐字 ASCII 解析，揪出 EB_SPECI 欄位尾端夾帶隱藏 CR/LF 字元；完成歷史資料清洗，並實作統一字串淨化機制（Trim + Replace CR/LF），避免隱藏字元影響後續轉入與金額計算。",
             ],
           },
         ],
@@ -98,7 +60,7 @@ export default function Biography() {
         title: "系統 Web 化與效能優化",
         subtitle: "讓系統不只是能用，而是好用",
         paragraphs: [
-          "隨著公司推動系統 Web 化，主導並完成了「預算採發估驗」、「變更追加減」、「高階簽核」以及「人事出勤」共四套核心系統的架構轉移工作。過程中並非單純照搬既有程式碼，而是重新檢視業務流程，釐清必要步驟並進行結構簡化。",
+          "我參與工程變更、預算採購估驗、高階簽核與人事出勤四大 ERP 模組的維護與開發，逐步將 Delphi 商業邏輯轉換至 Vue 3 與 Go 的 Web 架構。",
           "在前端，透過元件化方式將結構複雜且易誤用的預算扣抵流程重新整理，使操作更加直覺；後端則適當切割商業邏輯與畫面事件，降低程式耦合度，提升後續維護性。",
           "在近期簽核網站的優化過程中，系統面臨明顯效能瓶頸。隨著資料量增加，部分頁面載入速度嚴重遲緩。經分析確認查詢流程中存在典型的 N+1 Query 問題後，重新設計資料存取方式，將逐筆查詢改為集中式批次查詢。",
         ],
@@ -106,7 +68,7 @@ export default function Biography() {
           {
             label: "效能優化成果",
             items: [
-              "N+1 Query 26 秒 → 1 秒內：頁面回應時間由 26 秒縮短至 1 秒內，帶來更順暢的使用者體驗。",
+              "簽核頁面回應時間由 26 秒縮短至 1 秒內，帶來更順暢的使用者體驗。",
               "資料庫負載下降：集中式批次查詢減少 round-trip，降低 DB 壓力並提升整體穩定度。",
             ],
           },
@@ -135,14 +97,7 @@ export default function Biography() {
         title: "AI 技術進修與未來方向",
         paragraphs: [
           "為了將系統開發與前瞻技術結合，目前就讀國立彰化師範大學人工智慧科技應用碩士學位學程，碩士論文口試已通過，現階段持續進行論文修訂與學位審核，並專注於 AI 物件偵測與影像辨識領域。",
-          "在實作方面，已能熟練運用 Python 與深度學習框架，完成「暴力行為偵測」與「醫療影像分析」等專案，並持續優化模型效能與系統整合能力。",
-          "整體而言，未來也期望將 AI 技術實質整合進企業應用中，打造不僅穩定運作，更具備智慧化能力的高效系統。",
-        ],
-        bullets: [
-          {
-            label: "AI 專案（保留關鍵技術方向）",
-            items: ["AI 暴力行為偵測與醫療影像分析。"],
-          },
+          "研究中以 Python 探索暴力行為偵測與醫療影像分析。未來希望進一步研究 AI 技術在企業系統中的應用。",
         ],
       },
     ],
@@ -159,9 +114,7 @@ export default function Biography() {
         canonicalPath="/biography"
       />
 
-      <div className="min-h-screen bg-gradient-to-b from-slate-950 via-black to-slate-950 page-fade-in">
-        <StarFieldBackground />
-
+      <div className="min-h-screen bg-[#0a111d]">
         <div className="relative z-10">
           <nav className="sticky top-0 z-50 bg-slate-950/60 backdrop-blur-md border-b border-cyan-500/10">
             <div className="max-w-4xl mx-auto px-6 py-4 flex justify-between items-center">
@@ -194,16 +147,10 @@ export default function Biography() {
 
           <div className="mx-auto max-w-4xl px-6 pb-10 pt-12 sm:pt-16">
             <header id="biography-intro" className="scroll-mt-24 space-y-6">
-              <h2
-                className="text-4xl md:text-5xl font-bold text-cyan-400"
-                style={{ fontFamily: "'Orbitron', monospace" }}
-              >
-                {displayedText}
+              <h2 className="text-4xl md:text-5xl font-bold text-cyan-400">
+                {profile.name} {profile.nameEn}
               </h2>
-              <p className="text-slate-300 leading-relaxed">
-                我是一名以「穩定、可維護、可落地」為優先的 ERP
-                系統開發工程師，擅長從第一線使用情境出發，將遺留系統的業務邏輯清楚翻譯為可維護、可擴充的解法。
-              </p>
+              <p className="text-slate-300 leading-relaxed">{profile.title}</p>
             </header>
           </div>
 
@@ -250,17 +197,6 @@ export default function Biography() {
                         </ul>
                       </div>
                     ))}
-
-                    {section.callout ? (
-                      <div className="bg-cyan-500/10 border border-cyan-500/25 rounded-xl p-5 space-y-2">
-                        <p className="text-cyan-200 font-medium">
-                          {section.callout.title}
-                        </p>
-                        <p className="text-slate-200 leading-relaxed">
-                          {section.callout.body}
-                        </p>
-                      </div>
-                    ) : null}
                   </section>
                 ))}
               </div>

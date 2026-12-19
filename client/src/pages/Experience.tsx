@@ -3,7 +3,6 @@ import { ChevronRight, ExternalLink } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import PageAnchorNav, { type PageAnchor } from "@/components/PageAnchorNav";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
-import StarFieldBackground from "@/components/StarFieldBackground";
 import { experienceProgression, experienceTimeline } from "@/data/experience";
 import { profile } from "@/data/profile";
 
@@ -31,9 +30,7 @@ export default function Experience() {
         canonicalPath="/experience"
       />
 
-      <div className="min-h-screen bg-gradient-to-b from-slate-950 via-black to-slate-950 page-fade-in">
-        <StarFieldBackground />
-
+      <div className="min-h-screen bg-[#0a111d]">
         <div className="relative z-10">
           <nav className="sticky top-0 z-50 border-b border-cyan-500/10 bg-slate-950/60 backdrop-blur-md">
             <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
@@ -71,7 +68,7 @@ export default function Experience() {
             </div>
           </nav>
 
-          <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-8 px-6 pb-16 pt-16 xl:grid-cols-[180px_minmax(0,1fr)]">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-8 px-6 pb-16 pt-8 xl:grid-cols-[180px_minmax(0,1fr)]">
             <PageAnchorNav anchors={experienceAnchors} />
 
             <main className="min-w-0 space-y-10 xl:max-w-4xl">
@@ -83,16 +80,11 @@ export default function Experience() {
                   <p className="font-mono text-sm text-cyan-300">
                     Full Employment Timeline
                   </p>
-                  <h1
-                    className="text-3xl font-bold text-cyan-400 sm:text-4xl md:text-5xl"
-                    style={{ fontFamily: "'Orbitron', monospace" }}
-                  >
+                  <h1 className="text-3xl font-bold text-white sm:text-4xl md:text-5xl">
                     工作經驗
                   </h1>
                   <p className="max-w-3xl leading-relaxed text-slate-300">
-                    完整工作經歷從產品與視覺設計出發，逐步轉向 ERP
-                    系統開發、Legacy 系統理解與 Web 化重構，最後延伸到 AI
-                    方向的技術進修。這條路徑也塑造了我從使用情境、系統邏輯與交付穩定性三個面向思考問題的方式。
+                    {profile.title}
                   </p>
                 </div>
 
@@ -135,7 +127,11 @@ export default function Experience() {
                               {job.title}
                             </h2>
                             <p className="text-slate-200">{job.company}</p>
-                            <p className="text-sm text-slate-400">{job.role}</p>
+                            {job.role !== job.title && (
+                              <p className="text-sm text-slate-400">
+                                {job.role}
+                              </p>
+                            )}
                           </div>
                         </div>
 
@@ -176,8 +172,7 @@ export default function Experience() {
               >
                 <h2 className="text-2xl font-bold text-cyan-300">延伸閱讀</h2>
                 <p className="mt-3 leading-relaxed text-slate-300">
-                  如果你想先快速掌握我的能力重點，可以回到精簡版履歷；如果想看可公開的工程作品，則可直接前往專案頁。自傳頁則更完整整理了我如何從舊系統除錯、Web
-                  化優化一路走到 AI 進修的脈絡。
+                  查看精簡履歷或深入了解專案實作。
                 </p>
 
                 <div className="mt-5 flex flex-wrap gap-3">

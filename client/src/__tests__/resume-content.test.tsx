@@ -7,7 +7,17 @@ import {
   getCertificationItems,
 } from "@/data/certifications";
 
+import { currentJob, experienceTimeline } from "@/data/experience";
 afterEach(() => cleanup());
+test("emphasizes current ERP work without repeating the query metric or listing older roles", () => {
+  render(<Resume />);
+  expect(currentJob.bullets).toHaveLength(6);
+  for (const bullet of currentJob.bullets)
+    expect(document.body).toHaveTextContent(bullet);
+  expect(document.body.textContent?.match(/26 秒/g)).toHaveLength(1);
+  for (const job of experienceTimeline.slice(1))
+    expect(screen.queryByText(job.company)).toBeNull();
+});
 
 const googleCoreCompactNames: Record<string, string> = {
   "google-analytics-certification": "分析認證",
